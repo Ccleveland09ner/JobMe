@@ -26,7 +26,7 @@ export function SignOutButton({
       method="post"
       action="/logout"
       onSubmit={(e) => {
-        if (!building?.show3D) return;
+        if (!building) return;
         e.preventDefault();
         if (!leaving) building.leave();
       }}

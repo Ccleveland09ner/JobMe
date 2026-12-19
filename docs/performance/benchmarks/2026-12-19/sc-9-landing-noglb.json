@@ -1,0 +1,13 @@
+{
+ "label": "landing no GLB",
+ "url": "http://localhost:3999/",
+ "runs": 3,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 15000,
+ "idleMs": 8000,
+ "gpu": true,
+ "blockUrls": [
+  "*recruiter.glb*"
+ ]
+}

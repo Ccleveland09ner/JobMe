@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Words hovering in the scene, in the reception desk's style: comic 3D
+ * Words hovering in the scene, in the reception desk's style: bold 3D
  * lettering (cream face, ink outline and block shadow) that faces the camera
  * and bobs gently, with a small pointer down to what it names. Pointing at it
  * brightens and enlarges it. Plain words: no box, plate or background. Only

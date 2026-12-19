@@ -42,7 +42,7 @@ function DevSkyTimeToggle() {
   const building = useBuilding();
   const clock = useClockTimeOfDay();
   const showing = useTimeOfDay();
-  const atStreet = building?.show3D && building.state.station === "street" && building.state.target === null;
+  const atStreet = building?.sceneShown && building.state.station === "street" && building.state.target === null;
   if (!atStreet || !clock || !showing) return null;
 
   const options: { value: SkyOverride; time: TimeOfDay; label: string }[] = [

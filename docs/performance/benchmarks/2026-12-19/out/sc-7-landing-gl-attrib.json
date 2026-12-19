@@ -1,0 +1,444 @@
+{
+ "summary": {
+  "label": "landing GL attribution (full GL wrapper; inflates CPU)",
+  "url": "http://localhost:3999/",
+  "profile": "desktop",
+  "cache": "cold",
+  "chrome": "Chrome/158.0.8127.108",
+  "runs": 2,
+  "glMsAtSettle": {
+   "median": 9430,
+   "min": 8942,
+   "max": 9430
+  },
+  "programs": {
+   "median": 37,
+   "min": 37,
+   "max": 37
+  },
+  "idleGlMsPerS": {
+   "median": 131,
+   "min": 119,
+   "max": 131
+  },
+  "ttfb": {
+   "median": 42,
+   "min": 24,
+   "max": 42
+  },
+  "fcp": {
+   "median": 712,
+   "min": 676,
+   "max": 712
+  },
+  "lcp": {
+   "median": 712,
+   "min": 676,
+   "max": 712
+  },
+  "cls": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "domContentLoaded": {
+   "median": 226,
+   "min": 173,
+   "max": 226
+  },
+  "load": {
+   "median": 475,
+   "min": 380,
+   "max": 475
+  },
+  "longTasks": {
+   "median": 9,
+   "min": 8,
+   "max": 9
+  },
+  "longestTask": {
+   "median": 6774,
+   "min": 6345,
+   "max": 6774
+  },
+  "tbtApprox": {
+   "median": 11491,
+   "min": 10948,
+   "max": 11491
+  },
+  "firstDrawMs": {
+   "median": 1160,
+   "min": 1056,
+   "max": 1160
+  },
+  "requests": {
+   "median": 45,
+   "min": 45,
+   "max": 45
+  },
+  "transferKB": {
+   "median": 1517,
+   "min": 1517,
+   "max": 1517
+  },
+  "idleRenderedFps": {
+   "median": 30.7,
+   "min": 30.3,
+   "max": 30.7
+  },
+  "idleDrawsPerFrame": {
+   "median": 1000,
+   "min": 989,
+   "max": 1000
+  },
+  "idleTrisPerFrame": {
+   "median": 695388,
+   "min": 687746,
+   "max": 695388
+  },
+  "idleMainThreadMsPerS": {
+   "median": 597,
+   "min": 560,
+   "max": 597
+  },
+  "idleScriptMsPerS": {
+   "median": 561,
+   "min": 511,
+   "max": 561
+  },
+  "jsHeapMB": {
+   "median": 55.4,
+   "min": 36.3,
+   "max": 55.4
+  },
+  "domNodes": {
+   "median": 97,
+   "min": 97,
+   "max": 97
+  }
+ },
+ "results": [
+  {
+   "run": 0,
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 42,
+   "fcp": 712,
+   "lcp": 712,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 226,
+   "load": 475,
+   "longTasks": 9,
+   "longestTask": 6774,
+   "tbtApprox": 11491,
+   "firstDrawMs": 1160,
+   "drawsAtSettle": 64048,
+   "trisAtSettle": 44505768,
+   "requests": 45,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5501
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16339
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Script": {
+     "n": 19,
+     "bytes": 583985
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 30.7,
+   "idleDrawsPerFrame": 1000,
+   "idleTrisPerFrame": 695388,
+   "idleMainThreadMsPerS": 597,
+   "idleScriptMsPerS": 561,
+   "jsHeapMB": 55.4,
+   "domNodes": 97,
+   "longTaskList": [
+    [
+     280,
+     131
+    ],
+    [
+     571,
+     96
+    ],
+    [
+     680,
+     86
+    ],
+    [
+     785,
+     114
+    ],
+    [
+     932,
+     64
+    ],
+    [
+     1153,
+     4693
+    ],
+    [
+     5846,
+     6774
+    ],
+    [
+     12627,
+     93
+    ],
+    [
+     13935,
+     53
+    ]
+   ],
+   "glMsAtSettle": 9430,
+   "programs": 37,
+   "texUploads": 1067,
+   "glTop": [
+    "getProgramInfoLog=8658",
+    "uniformMatrix4fv=162",
+    "bindVertexArray=91",
+    "texSubImage2D=70",
+    "drawArrays=67",
+    "getShaderInfoLog=52"
+   ],
+   "idleGlMsPerS": 131,
+   "cpuTop": {
+    "byFunction": [
+     "proto.<computed> @(native):16 = 9631ms",
+     "(idle) @(native):-1 = 423ms",
+     "(program) @(native):-1 = 325ms",
+     "(anon) @0tpl_vxkmb9fi.js:0 = 310ms",
+     "np @0u6d0zf_1stp5.js:0 = 301ms",
+     "N @turbopack-2af_sm969__60.js:0 = 213ms",
+     "draw @0u6d0zf_1stp5.js:0 = 198ms",
+     "renderBufferDirect @1zvch0hhpvmnc.js:341 = 147ms",
+     "(anon) @1zvch0hhpvmnc.js:0 = 136ms",
+     "update @1zvch0hhpvmnc.js:249 = 122ms",
+     "(anon) @1zvch0hhpvmnc.js:341 = 116ms",
+     "(garbage collector) @(native):-1 = 96ms",
+     "(anon) @07_ds6fnqs7nk.js:0 = 80ms",
+     "(anon) @0u6d0zf_1stp5.js:0 = 78ms",
+     "nx @0u6d0zf_1stp5.js:0 = 70ms",
+     "S @0tpl_vxkmb9fi.js:0 = 65ms",
+     "HTMLCanvasElement.getContext @(native):30 = 63ms",
+     "fromBufferAttribute @1zvch0hhpvmnc.js:0 = 62ms",
+     "nm @0u6d0zf_1stp5.js:0 = 62ms",
+     "getX @1zvch0hhpvmnc.js:0 = 56ms",
+     "o4 @1zvch0hhpvmnc.js:295 = 53ms",
+     "r @0tpl_vxkmb9fi.js:0 = 48ms",
+     "multiplyMatrices @1zvch0hhpvmnc.js:0 = 47ms",
+     "e0 @1zvch0hhpvmnc.js:341 = 46ms",
+     "setup @1zvch0hhpvmnc.js:0 = 44ms"
+    ],
+    "byScript": [
+     "(native) = 10583ms",
+     "1zvch0hhpvmnc.js = 2449ms",
+     "0u6d0zf_1stp5.js = 821ms",
+     "0tpl_vxkmb9fi.js = 636ms",
+     "turbopack-2af_sm969__60.js = 230ms",
+     "07_ds6fnqs7nk.js = 119ms",
+     "34wvn5zw0a69w.js = 110ms",
+     "1gb35c3a10t03.js = 17ms",
+     "1lyv35rih-4tu.js = 16ms",
+     "2mdolztdas6eu.js = 11ms",
+     "1a6d2o3hbzppk.js = 10ms",
+     "06z9j7lk94lr4.js = 9ms"
+    ]
+   },
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 234KB /_next/static/chunks/1zvch0hhpvmnc.js",
+    "Script 54KB /_next/static/chunks/0u6d0zf_1stp5.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/41gyhdjyrd2li.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  },
+  {
+   "run": 1,
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 24,
+   "fcp": 676,
+   "lcp": 676,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 173,
+   "load": 380,
+   "longTasks": 8,
+   "longestTask": 6345,
+   "tbtApprox": 10948,
+   "firstDrawMs": 1056,
+   "drawsAtSettle": 85048,
+   "trisAtSettle": 59108916,
+   "requests": 45,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5501
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16339
+    },
+    "Script": {
+     "n": 19,
+     "bytes": 583985
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 30.3,
+   "idleDrawsPerFrame": 989,
+   "idleTrisPerFrame": 687746,
+   "idleMainThreadMsPerS": 560,
+   "idleScriptMsPerS": 511,
+   "jsHeapMB": 36.3,
+   "domNodes": 97,
+   "longTaskList": [
+    [
+     214,
+     115
+    ],
+    [
+     452,
+     118
+    ],
+    [
+     583,
+     106
+    ],
+    [
+     708,
+     100
+    ],
+    [
+     837,
+     54
+    ],
+    [
+     1053,
+     4618
+    ],
+    [
+     5672,
+     6345
+    ],
+    [
+     12023,
+     81
+    ]
+   ],
+   "glMsAtSettle": 8942,
+   "programs": 37,
+   "texUploads": 1403,
+   "glTop": [
+    "getProgramInfoLog=8096",
+    "uniformMatrix4fv=184",
+    "bindVertexArray=102",
+    "drawArrays=81",
+    "getShaderInfoLog=65",
+    "texSubImage2D=62"
+   ],
+   "idleGlMsPerS": 119,
+   "cpuTop": {
+    "byFunction": [
+     "proto.<computed> @(native):16 = 9243ms",
+     "(idle) @(native):-1 = 515ms",
+     "(anon) @0tpl_vxkmb9fi.js:0 = 310ms",
+     "(program) @(native):-1 = 289ms",
+     "np @0u6d0zf_1stp5.js:0 = 238ms",
+     "draw @0u6d0zf_1stp5.js:0 = 219ms",
+     "N @turbopack-2af_sm969__60.js:0 = 206ms",
+     "renderBufferDirect @1zvch0hhpvmnc.js:341 = 193ms",
+     "(anon) @1zvch0hhpvmnc.js:341 = 167ms",
+     "(anon) @1zvch0hhpvmnc.js:0 = 139ms",
+     "update @1zvch0hhpvmnc.js:249 = 116ms",
+     "(garbage collector) @(native):-1 = 99ms",
+     "HTMLCanvasElement.getContext @(native):30 = 93ms",
+     "S @0tpl_vxkmb9fi.js:0 = 90ms",
+     "(anon) @0u6d0zf_1stp5.js:0 = 89ms",
+     "nx @0u6d0zf_1stp5.js:0 = 76ms",
+     "nm @0u6d0zf_1stp5.js:0 = 73ms",
+     "multiplyMatrices @1zvch0hhpvmnc.js:0 = 63ms",
+     "setup @1zvch0hhpvmnc.js:0 = 62ms",
+     "o4 @1zvch0hhpvmnc.js:295 = 60ms",
+     "fromBufferAttribute @1zvch0hhpvmnc.js:0 = 55ms",
+     "e0 @1zvch0hhpvmnc.js:341 = 54ms",
+     "V @1zvch0hhpvmnc.js:0 = 52ms",
+     "setValue @1zvch0hhpvmnc.js:295 = 51ms",
+     "getX @1zvch0hhpvmnc.js:0 = 51ms"
+    ],
+    "byScript": [
+     "(native) = 10294ms",
+     "1zvch0hhpvmnc.js = 2787ms",
+     "0u6d0zf_1stp5.js = 792ms",
+     "0tpl_vxkmb9fi.js = 686ms",
+     "turbopack-2af_sm969__60.js = 224ms",
+     "34wvn5zw0a69w.js = 86ms",
+     "07_ds6fnqs7nk.js = 81ms",
+     "1a6d2o3hbzppk.js = 12ms",
+     "2mdolztdas6eu.js = 12ms",
+     "06z9j7lk94lr4.js = 10ms",
+     "1lyv35rih-4tu.js = 10ms",
+     "1gb35c3a10t03.js = 10ms"
+    ]
+   },
+   "big": [
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 234KB /_next/static/chunks/1zvch0hhpvmnc.js",
+    "Script 54KB /_next/static/chunks/0u6d0zf_1stp5.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/41gyhdjyrd2li.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  }
+ ]
+}

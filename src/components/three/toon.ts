@@ -1,12 +1,9 @@
 /**
- * The illustrated character style (Look.style "toon"): three flat tones and
- * an ink outline. The building itself is lit (finishes.ts).
+ * The illustrated character style (Look.style "toon"): three flat tones.
+ * The building itself is lit (finishes.ts).
  */
 
 import * as THREE from "three";
-
-/** Silhouette thickness for the OutlineEffect. */
-export const OUTLINE_THICKNESS = 0.005;
 
 let gradient: THREE.DataTexture | null = null;
 

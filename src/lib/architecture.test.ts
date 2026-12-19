@@ -56,6 +56,29 @@ function valueImports(file: string): string[] {
   return out;
 }
 
+/** Static value imports only, packages included: what a module pulls into its own chunk. */
+const STATIC = /(?:^|\n)[ \t]*(?:import|export)\s+(?!type\b)([^;]*?)\s+from\s+["']([^"']+)["']|(?:^|\n)[ \t]*import\s+["']([^"']+)["']/g;
+
+function staticImports(file: string): { local: string[]; packages: string[] } {
+  const text = fs.readFileSync(file, "utf8");
+  const local: string[] = [];
+  const packages: string[] = [];
+  for (const m of text.matchAll(STATIC)) {
+    if (m[1] !== undefined && typeOnly(m[1])) continue;
+    const spec = m[2] ?? m[3];
+    const target = resolve(file, spec);
+    if (target) local.push(target);
+    else if (!spec.startsWith(".") && !spec.startsWith("@/")) packages.push(spec);
+  }
+  return { local, packages };
+}
+
+/** The 3D stack: loaded only behind BuildingCanvas's dynamic import, never before hydration. */
+const CANVAS_ONLY = /^(?:three(?:\/|$)|@react-three\/|gsap(?:\/|$))/;
+/** Route entry files (what Next bundles eagerly for a page), except the development-only pages. */
+const isRouteEntry = (file: string) =>
+  /^app\/(?:.*\/)?(?:page|layout|loading|error|not-found|template)\.tsx$/.test(rel(file)) && !/(?:^|\/)dev\//.test(rel(file));
+
 const files = sourceFiles(SRC);
 const graph = new Map(files.map((f) => [f, valueImports(f)]));
 const isClient = (file: string) => /^(?:\s*(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/))*\s*["']use client["']/.test(fs.readFileSync(file, "utf8"));
@@ -80,6 +103,27 @@ describe("architecture", () => {
         }
       }
     }
+    expect(leaks).toEqual([]);
+  });
+
+  it("keeps three.js, React Three Fiber and gsap out of every page's eager bundle", () => {
+    const leaks: string[] = [];
+    const entries = files.filter(isRouteEntry);
+    for (const entry of entries) {
+      const seen = new Set<string>([entry]);
+      const stack: string[][] = [[entry]];
+      while (stack.length) {
+        const trail = stack.pop()!;
+        const { local, packages } = staticImports(trail.at(-1)!);
+        for (const pkg of packages.filter((p) => CANVAS_ONLY.test(p))) leaks.push([...trail.map(rel), pkg].join(" -> "));
+        for (const next of local) {
+          if (seen.has(next) || isServerFunctions(next)) continue;
+          seen.add(next);
+          stack.push([...trail, next]);
+        }
+      }
+    }
+    expect(entries.length).toBeGreaterThan(8);
     expect(leaks).toEqual([]);
   });
 

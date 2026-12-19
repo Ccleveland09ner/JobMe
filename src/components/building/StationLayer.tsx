@@ -4,6 +4,7 @@
  * The DOM layer over the canvas: the route's content and the single <main>.
  * How a page sits over the scene depends on its layout (layoutFor). At the
  * desk the user clicks the 3D objects; hidden twin buttons serve the keyboard.
+ * Nothing shows before the building's first frame: start-up is the 3D alone.
  */
 
 import { usePathname, useSearchParams } from "next/navigation";
@@ -11,14 +12,13 @@ import { useRef, type ReactNode } from "react";
 
 import { buttonClasses } from "@/components/ui/Button";
 
-import { useBuilding, useShow3D } from "./BuildingProvider";
+import { useBuilding } from "./BuildingProvider";
 import { domVisible } from "./heldMachine";
 import { useCameraInset, useDeskActions, useHeldContent, useHeldFromRoute, useRouteHeadingFocus } from "./stationEffects";
 import { clipboardWidth, heldFor, layoutFor, type Layout } from "./stationLayout";
 
 export function StationLayer({ children }: { children: ReactNode }) {
   const building = useBuilding();
-  const show3D = useShow3D();
   const pathname = usePathname();
   const search = useSearchParams();
   const main = useRef<HTMLElement>(null);
@@ -32,7 +32,9 @@ export function StationLayer({ children }: { children: ReactNode }) {
   const heldContent = useHeldContent(routeHeld, children);
   useCameraInset(main, layout === "panel" || layout === "clipboard");
 
-  const fade = `transition-opacity duration-300 ${walking ? "pointer-events-none opacity-0" : "opacity-100"}`;
+  // Hidden (and out of reach) until the building has drawn, and while walking.
+  const waiting = building !== null && !building.sceneShown;
+  const fade = `transition-opacity duration-300 ${walking || waiting ? "pointer-events-none opacity-0" : "opacity-100"}`;
 
   const held = building?.held;
   if (layout === "held") {
@@ -41,7 +43,7 @@ export function StationLayer({ children }: { children: ReactNode }) {
     const content = !building ? children : held?.phase === "closing" ? heldContent : children;
     const resting = !building || held?.phase === "resting";
     return (
-      <main id="main" ref={main} className={fade}>
+      <main id="main" ref={main} className={fade} inert={waiting}>
         {showHeld ? (
           <div className="fixed inset-0 z-10 flex overflow-y-auto px-2 py-4 sm:px-6 sm:py-8">
             {/* Auto margins, not flex centring, so tall content stays scrollable. */}
@@ -50,7 +52,6 @@ export function StationLayer({ children }: { children: ReactNode }) {
         ) : (
           <DeskTwins
             disabled={!resting}
-            visible={show3D === false}
             onPoint={(name) => building?.setHovered(name)}
             onActivate={(name) => building?.activate(name)}
           />
@@ -71,7 +72,7 @@ export function StationLayer({ children }: { children: ReactNode }) {
   };
 
   return (
-    <main id="main" ref={main} className={`${frame[layout]} ${fade}`}>
+    <main id="main" ref={main} className={`${frame[layout]} ${fade}`} inert={waiting}>
       {children}
     </main>
   );
@@ -85,20 +86,18 @@ const DESK_ACTIONS: { name: string; label: string }[] = [
   { name: "settings", label: "Go to the settings notice board" },
 ];
 
-/** Hidden buttons for the desk objects; focus lights up the object. Shown without 3D. */
+/** Hidden buttons for the desk objects, for the keyboard and screen readers; focus lights up the object. */
 function DeskTwins({
   disabled,
-  visible,
   onPoint,
   onActivate,
 }: {
   disabled: boolean;
-  visible: boolean;
   onPoint: (name: string | null) => void;
   onActivate: (name: string) => void;
 }) {
   return (
-    <div className={visible ? "fixed inset-x-0 bottom-0 z-10 flex justify-center px-3 pb-5" : "sr-only"}>
+    <div className="sr-only">
       <h1 className="sr-only">Front desk</h1>
       <nav aria-label="On the front desk" className="flex flex-wrap justify-center gap-2">
         {DESK_ACTIONS.map((a) => (

@@ -69,8 +69,6 @@ export function renderedMaterial(gl: THREE.WebGLRenderer, spec: RenderedSpec): T
       material.polygonOffsetFactor = -1;
       material.polygonOffsetUnits = -1;
     }
-    // No ink line: the shading gives a rendered prop its form.
-    material.userData.outlineParameters = { visible: false };
     byKey.set(key, material);
   }
   return material;

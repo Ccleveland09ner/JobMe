@@ -4,9 +4,9 @@
  * dependency, so run it from a folder where it's installed:
  *
  *   npm i --no-save opentype.js@1.3.4
- *   node <repo>/design/tools/make-typeface.mjs ComicNeue-Bold.ttf <out.typeface.json>
+ *   node <repo>/design/tools/make-typeface.mjs Poppins-Bold.ttf <out.typeface.json>
  *
- * Source font: Comic Neue Bold (SIL OFL 1.1); see THIRD_PARTY_NOTICES.md.
+ * Source font: Poppins Bold (SIL OFL 1.1, google/fonts ofl/poppins); see THIRD_PARTY_NOTICES.md.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";

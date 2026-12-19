@@ -41,7 +41,7 @@ export interface Speaker {
 export interface Look {
   colors?: Record<string, string>;
   glasses?: boolean;
-  /** "rendered" (default): PBR, studio lit, no outline. "toon": flat tones and an outline. */
+  /** "rendered" (default): PBR, studio lit, no outline. "toon": flat tones. */
   style?: "rendered" | "toon";
   /** Glance away now and then instead of constant eye contact (a waiting character). */
   idleGlances?: boolean;

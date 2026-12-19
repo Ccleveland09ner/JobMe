@@ -1,0 +1,30 @@
+{
+ "mode": "nowebgl",
+ "webgl": false,
+ "before": {
+  "url": "/login",
+  "buttons": [
+   "Skip to content",
+   "← Back outside",
+   "Sign in",
+   "Create an account"
+  ]
+ },
+ "clicked": false,
+ "after2000": {
+  "url": "/login",
+  "email": {
+   "visible": true,
+   "opacity": 1,
+   "inert": false
+  }
+ },
+ "after6000": {
+  "url": "/login",
+  "email": {
+   "visible": true,
+   "opacity": 1,
+   "inert": false
+  }
+ }
+}

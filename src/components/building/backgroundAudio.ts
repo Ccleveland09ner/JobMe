@@ -153,8 +153,14 @@ export class BackgroundAudio {
     const retry = () => {
       window.removeEventListener("pointerup", retry, true);
       window.removeEventListener("keydown", retry, true);
-      this.waiting = false;
-      if (this.wanted) this.start();
+      // Not inside the gesture's own handler: starting Web Audio there (about 0.3 s on Windows)
+      // held back the frame answering that click. Just after it, the activation still counts.
+      requestAnimationFrame(() =>
+        setTimeout(() => {
+          this.waiting = false;
+          if (this.wanted) this.start();
+        }, 0),
+      );
     };
     window.addEventListener("pointerup", retry, true);
     window.addEventListener("keydown", retry, true);

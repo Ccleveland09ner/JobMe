@@ -19,7 +19,7 @@ import {
   type RefObject,
 } from "react";
 
-import { useBrowserValue, useHydrated } from "@/components/common/useBrowserValue";
+import { useBrowserValue } from "@/components/common/useBrowserValue";
 import type { Speaker } from "@/components/room/types";
 import { webglAvailable } from "@/lib/frontend/webgl";
 import { signOut } from "@/lib/supabase/sign-out";
@@ -36,10 +36,11 @@ export interface ViewInset {
 
 export interface Building {
   state: BuildingState;
-  /** The browser can draw WebGL at all: keep a canvas mounted. */
+  /** The browser can draw WebGL: the building's canvas is mounted. Without it nothing shows. */
   webgl: boolean;
-  /** WebGL is usable and has not been lost: show the 3D building. */
-  show3D: boolean;
+  /** The building has drawn its first frame; until then the pages stay hidden, so start-up is the 3D building alone. */
+  sceneShown: boolean;
+  setSceneShown: () => void;
   dispatch: (event: BuildingEvent) => void;
   walkTo: (to: Station, options?: { hold?: boolean }) => void;
   /** Sign out: the receptionist's goodbye, the walk to the front door, then sign out in place (BuildingProvider owns it, so it survives the page). */
@@ -97,13 +98,6 @@ const FAREWELL_TIMEOUT_MS = 15000;
 
 export function useBuilding(): Building | null {
   return useContext(BuildingContext);
-}
-
-/** Whether the 3D building shows; null until hydrated, so late-hydrating pages match the server HTML. */
-export function useShow3D(): boolean | null {
-  const building = useContext(BuildingContext);
-  const hydrated = useHydrated();
-  return hydrated ? (building?.show3D ?? false) : null;
 }
 
 export function BuildingProvider({ children }: { children: ReactNode }) {
@@ -193,7 +187,9 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
   const release = useCallback(() => dispatch({ type: "RELEASE" }), []);
   const fail = useCallback((message: string) => dispatch({ type: "FAIL", message }), []);
 
-  const show3D = canUseWebGL && state.render === "3d";
+  // Once true, stays true: the pages never hide again behind the building.
+  const [sceneShown, setShown] = useState(false);
+  const setSceneShown = useCallback(() => setShown(true), []);
 
   // At the door, sign out in place: /login comes as a client-side navigation and
   // the building stays loaded. A full page load used to rebuild all of it right
@@ -208,7 +204,7 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
       // Its redirect to /login ends the call with a rejection; the router follows it regardless.
       signOut().catch(() => {});
     };
-    if (atDoor || !show3D) signOutHere();
+    if (atDoor) signOutHere();
     const timer = setTimeout(signOutHere, LEAVE_TIMEOUT_MS);
     // Still not at /login: post the form, the old way.
     const fallback = setTimeout(() => logout.current?.submit(), LEAVE_TIMEOUT_MS + SIGN_OUT_TIMEOUT_MS);
@@ -216,7 +212,7 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
       clearTimeout(timer);
       clearTimeout(fallback);
     };
-  }, [walkingOut, atDoor, show3D]);
+  }, [walkingOut, atDoor]);
 
   // Signed out: /login has come, and the next sign-out starts afresh.
   if (walkingOut && pathname === "/login") {
@@ -229,18 +225,12 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
     signingOut.current = false;
   }, [leaving]);
 
-  // No 3D objects to animate: the lift and the return happen at once.
-  useEffect(() => {
-    if (show3D) return;
-    if (held.phase === "lifting") dispatchHeld({ type: "LIFTED" });
-    else if (held.phase === "returning") dispatchHeld({ type: "RETURNED" });
-  }, [show3D, held.phase]);
-
   const value = useMemo<Building>(
     () => ({
       state,
       webgl: canUseWebGL,
-      show3D,
+      sceneShown,
+      setSceneShown,
       dispatch,
       walkTo,
       leave,
@@ -271,7 +261,8 @@ export function BuildingProvider({ children }: { children: ReactNode }) {
     [
       state,
       canUseWebGL,
-      show3D,
+      sceneShown,
+      setSceneShown,
       walkTo,
       leave,
       leaving,

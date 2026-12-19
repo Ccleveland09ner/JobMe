@@ -13,7 +13,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useBuilding } from "@/components/building/BuildingProvider";
 import { prefersReducedMotion } from "@/lib/frontend/motion";
 
-import { BUBBLE_ANCHOR, TAIL_TIP } from "./BubbleAnchor";
+import { BUBBLE_ANCHOR, TAIL_TIP } from "./bubble";
 import { revealedChars } from "./clips";
 import { useReceptionist } from "./ReceptionistProvider";
 

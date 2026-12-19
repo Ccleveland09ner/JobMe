@@ -174,8 +174,6 @@ export class RecruiterRig {
         }
         material.envMap = environment;
         material.envMapIntensity = ENV_INTENSITY;
-        // No ink line on a rendered character.
-        material.userData.outlineParameters = { visible: false };
         mesh.material = material;
         this.materials.push(material);
         return;

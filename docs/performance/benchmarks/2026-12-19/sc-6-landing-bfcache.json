@@ -1,0 +1,11 @@
+{
+ "label": "landing bfcache test",
+ "url": "http://localhost:3999/",
+ "runs": 2,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 10000,
+ "idleMs": 2000,
+ "gpu": true,
+ "bfcache": "http://127.0.0.1:3999/login"
+}

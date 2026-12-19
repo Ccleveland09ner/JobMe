@@ -1,0 +1,10 @@
+{
+ "label": "landing, desktop, warm repeat visit (same browser profile: HTTP + GPU shader cache warm)",
+ "url": "http://localhost:3999/",
+ "runs": 5,
+ "profile": "desktop",
+ "cache": "warm",
+ "settleMs": 15000,
+ "idleMs": 5000,
+ "gpu": true
+}

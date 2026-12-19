@@ -8,6 +8,7 @@ import { Suspense, type ReactNode } from "react";
 import { Announcer } from "@/components/building/Announcer";
 import { BuildingBackdrop } from "@/components/building/BuildingBackdrop";
 import { BuildingProvider } from "@/components/building/BuildingProvider";
+import { LoadingScreen } from "@/components/building/LoadingScreen";
 import { LobbyMusic } from "@/components/building/LobbyMusic";
 import { SkyTimeToggle } from "@/components/building/sky/SkyTimeToggle";
 import { StationLayer } from "@/components/building/StationLayer";
@@ -32,6 +33,8 @@ export default function BuildingLayout({ children }: { children: ReactNode }) {
         <Suspense>
           <StationLayer>{children}</StationLayer>
         </Suspense>
+        {/* Over everything until the building's first frame: words typed on black (LoadingScreen.tsx). */}
+        <LoadingScreen />
         <Announcer />
         <LobbyMusic />
         <StreetSounds />

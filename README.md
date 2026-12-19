@@ -431,7 +431,7 @@ Originally built for Devpost *Build With AI: Basics*.
 - [Best-README-Template](https://github.com/othneildrew/Best-README-Template) — the format used for this README.
 - [maxMyers13/hackathon-app](https://github.com/maxMyers13/hackathon-app) — the application starter.
 - [challengepost/learn-ai-basics](https://github.com/challengepost/learn-ai-basics) — the project process.
-- TalkingHead sample avatars, Adobe Mixamo animation, Comic Neue lettering, react-pageflip, lobby music from Free To Use, and the receptionist's ElevenLabs voice — see [third-party notices](./THIRD_PARTY_NOTICES.md).
+- TalkingHead sample avatars, Adobe Mixamo animation, Poppins lettering, react-pageflip, lobby music from Free To Use, and the receptionist's ElevenLabs voice — see [third-party notices](./THIRD_PARTY_NOTICES.md).
 - [Shields.io](https://shields.io/) — technology badges.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

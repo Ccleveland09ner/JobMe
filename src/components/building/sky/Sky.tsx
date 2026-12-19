@@ -35,8 +35,7 @@ export function Sky() {
   const invalidate = useThree((s) => s.invalidate);
   // Inside the canvas this is never the server's null; "day" is only a fallback.
   const timeOfDay = useTimeOfDay() ?? "day";
-  const show3D = building?.show3D ?? false;
-  const drifting = show3D && building?.state.station === "street" && building.state.target === null;
+  const drifting = building?.state.station === "street" && building.state.target === null;
 
   const background = useRef<THREE.Color>(null);
   const fog = useRef<THREE.Fog>(null);
@@ -79,9 +78,8 @@ export function Sky() {
     return () => window.clearInterval(timer);
   }, [drifting, invalidate]);
 
-  // The title's colour follows the sky. On first showing it snaps (no fade from the plain backdrop's ink).
+  // The title's colour follows the sky. On first showing it snaps (no fade from the page's default ink).
   useEffect(() => {
-    if (!show3D) return;
     const root = document.documentElement;
     root.dataset.skySnap = "";
     // Two frames: the snapped colour has to be styled before the fade comes back.
@@ -93,10 +91,10 @@ export function Sky() {
       delete root.dataset.sky;
       delete root.dataset.skySnap;
     };
-  }, [show3D]);
+  }, []);
   useEffect(() => {
-    if (show3D) document.documentElement.dataset.sky = timeOfDay;
-  }, [show3D, timeOfDay]);
+    document.documentElement.dataset.sky = timeOfDay;
+  }, [timeOfDay]);
 
   return (
     <>

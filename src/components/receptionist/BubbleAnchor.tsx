@@ -13,14 +13,12 @@ import * as THREE from "three";
 import { useBuilding } from "@/components/building/BuildingProvider";
 import { SECRETARY } from "@/components/building/world";
 
-export const BUBBLE_ANCHOR = "receptionist:bubble";
+import { BUBBLE_ANCHOR, TAIL_TIP } from "./bubble";
 
 /** Where the tail points: beside her afro, toward the empty wall on her right (the user's left). */
 const TAIL_AT = new THREE.Vector3(SECRETARY.x - 0.17, 1.31, SECRETARY.z + 0.05);
 /** Her head, to tell whether she's in view. */
 const HEAD_AT = new THREE.Vector3(SECRETARY.x, 1.15, SECRETARY.z);
-/** The tail's tip, from the bubble's bottom-right corner, and how near either end it may slide (CSS px; ReceptionistBubble draws it). */
-export const TAIL_TIP = { fromRight: 42, below: 13, edge: 30 } as const;
 /** Kept this far inside the viewport's edges (CSS px). */
 const MARGIN = 12;
 
