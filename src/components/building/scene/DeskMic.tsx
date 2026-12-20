@@ -3,7 +3,7 @@
 /**
  * The candidate's mic on the interview table, and the only mic in the room:
  * it reads the room's mic control (speaker.current.mic) each frame, and a
- * press toggles it. The accessible control is TableMic's "pinned" button,
+ * press toggles it. The accessible control is PinnedMic's button,
  * laid over this mic each frame (ScreenAnchor "mic"). Faces +Z.
  */
 
@@ -31,12 +31,10 @@ const hitBox = new THREE.BoxGeometry(0.2, 0.4, 0.2);
 
 /** An invisible, generous hit area. */
 const hitMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
-hitMaterial.userData.outlineParameters = { visible: false };
 
 /** A wire lattice over the grille. */
 const grilleMesh = new THREE.CapsuleGeometry(0.0486, 0.05, 10, 28);
 const grilleWire = new THREE.MeshBasicMaterial({ color: "#6b727c", wireframe: true, transparent: true, opacity: 0.55 });
-grilleWire.userData.outlineParameters = { visible: false };
 
 /** Recording green; the glow is deeper so it doesn't read as cyan. */
 const GREEN = "#5be38d";

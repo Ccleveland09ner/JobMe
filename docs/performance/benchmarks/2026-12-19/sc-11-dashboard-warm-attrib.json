@@ -1,0 +1,13 @@
+{
+ "label": "/dashboard warm GL attribution",
+ "url": "http://localhost:3999/dashboard",
+ "runs": 2,
+ "profile": "desktop",
+ "cache": "warm",
+ "settleMs": 15000,
+ "idleMs": 5000,
+ "gpu": true,
+ "cookie": "MINT",
+ "instr": "full",
+ "cpuProfile": true
+}

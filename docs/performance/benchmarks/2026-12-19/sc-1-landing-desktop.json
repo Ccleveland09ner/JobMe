@@ -1,0 +1,10 @@
+{
+ "label": "landing, desktop (Intel UHD, no throttling), cold",
+ "url": "http://localhost:3999/",
+ "runs": 5,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 15000,
+ "idleMs": 8000,
+ "gpu": true
+}

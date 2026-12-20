@@ -1,0 +1,11 @@
+{
+ "label": "/login signed out, desktop, cold, then bfcache test",
+ "url": "http://localhost:3999/login",
+ "runs": 3,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 12000,
+ "idleMs": 5000,
+ "gpu": true,
+ "bfcache": "http://127.0.0.1:3999/"
+}

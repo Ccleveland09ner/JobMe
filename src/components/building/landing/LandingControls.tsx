@@ -6,17 +6,14 @@
  * registered here, and has a hidden twin button for the keyboard and screen
  * readers that lights the word while focused. An open signpost's writing is
  * real text pinned onto its stone face (ScreenAnchor), cut in like an
- * inscription, inside a polite live region. Without 3D the same controls are
- * plain buttons and the writing a plain card.
+ * inscription, inside a polite live region.
  */
 
 import { Cinzel, EB_Garamond } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { buttonClasses } from "@/components/ui/Button";
-
-import { useBuilding, useShow3D } from "../BuildingProvider";
+import { useBuilding } from "../BuildingProvider";
 import { StepInside } from "../StepInside";
 import { pageOf, POSTER_COPY, PROXY_LABELS, type Poster } from "./copy";
 import { LANDING_ACTIONS, POSTER_ORDER } from "./layout";
@@ -33,7 +30,6 @@ const MAX_SCALE = 1.3;
 
 export function LandingControls() {
   const building = useBuilding();
-  const show3D = useShow3D();
   const router = useRouter();
   const nav = useSignPostNavigation();
   const { openPoster, close, goNext, goBack, open } = nav;
@@ -62,7 +58,6 @@ export function LandingControls() {
     };
   }, [setAction, walkTo, router, openPoster, goNext, goBack, close, open]);
 
-  const plain = show3D === false;
   const twin = useTwin();
 
   return (
@@ -70,9 +65,9 @@ export function LandingControls() {
       <nav
         aria-label="Outside the building"
         inert={open !== null}
-        className={plain ? "pointer-events-auto mt-auto flex flex-wrap justify-center gap-3 px-4 pb-10" : "sr-only"}
+        className="sr-only"
       >
-        <StepInside className={plain ? buttonClasses({ size: "lg" }) : undefined} {...twin(LANDING_ACTIONS.stepInside)}>
+        <StepInside {...twin(LANDING_ACTIONS.stepInside)}>
           {PROXY_LABELS.stepInside}
         </StepInside>
         {POSTER_ORDER.map((poster) => (
@@ -80,7 +75,6 @@ export function LandingControls() {
             key={poster}
             type="button"
             onClick={() => openPoster(poster)}
-            className={plain ? buttonClasses({ variant: "secondary", size: "lg" }) : undefined}
             {...twin(LANDING_ACTIONS.poster(poster))}
           >
             {PROXY_LABELS.open[poster]}
@@ -89,19 +83,9 @@ export function LandingControls() {
       </nav>
 
       <div aria-live="polite" className="pointer-events-none fixed inset-0 z-30">
-        {POSTER_ORDER.map((poster) =>
-          plain ? (
-            open === poster && (
-              <div key={poster} className="pointer-events-auto absolute inset-0 m-auto h-fit max-h-[90dvh] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto">
-                <div className="rounded-2xl border-2 border-ink bg-paper p-5 text-ink shadow-lg">
-                  <Writing poster={poster} nav={nav} shown plain />
-                </div>
-              </div>
-            )
-          ) : (
-            <PinnedFace key={poster} poster={poster} nav={nav} />
-          ),
-        )}
+        {POSTER_ORDER.map((poster) => (
+          <PinnedFace key={poster} poster={poster} nav={nav} />
+        ))}
       </div>
     </>
   );
@@ -169,7 +153,7 @@ function PinnedFace({ poster, nav }: { poster: Poster; nav: SignPostNavigation }
   );
 }
 
-function Writing({ poster, nav, shown, plain = false }: { poster: Poster; nav: SignPostNavigation; shown: boolean; plain?: boolean }) {
+function Writing({ poster, nav, shown }: { poster: Poster; nav: SignPostNavigation; shown: boolean }) {
   const copy = POSTER_COPY[poster];
   const heading = useRef<HTMLHeadingElement>(null);
   const headingId = `poster-${poster}-title`;
@@ -180,8 +164,7 @@ function Writing({ poster, nav, shown, plain = false }: { poster: Poster; nav: S
     if (shown) heading.current?.focus({ preventScroll: true });
   }, [shown]);
 
-  // Without 3D these are the only controls: visible buttons. With it, the hovering words are, and these their hidden twins.
-  const control = plain ? buttonClasses({ variant: "secondary", size: "md" }) : undefined;
+  // The hovering words are the controls; these are their hidden twins.
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3">
       <h2
@@ -194,7 +177,7 @@ function Writing({ poster, nav, shown, plain = false }: { poster: Poster; nav: S
       >
         {copy.title}
       </h2>
-      {!plain && <div aria-hidden="true" className="engraved-rule" />}
+      <div aria-hidden="true" className="engraved-rule" />
       <p className="sr-only">{pageOf(POSTER_ORDER.indexOf(poster) + 1, POSTER_ORDER.length)}</p>
       <div className={`${book.className} flex flex-col gap-3 text-[19px] leading-[1.4]`}>
         {copy.body.map((p) => (
@@ -209,18 +192,18 @@ function Writing({ poster, nav, shown, plain = false }: { poster: Poster; nav: S
         )}
         {copy.closing && <p className="mt-1 text-[21px] italic">{copy.closing}</p>}
       </div>
-      <div className={plain ? "mt-2 flex flex-wrap justify-end gap-2" : "sr-only"}>
+      <div className="sr-only">
         {nav.previous && (
-          <button type="button" onClick={nav.goBack} className={control} {...twin(LANDING_ACTIONS.back)}>
+          <button type="button" onClick={nav.goBack} {...twin(LANDING_ACTIONS.back)}>
             {PROXY_LABELS.back}
           </button>
         )}
         {nav.next && (
-          <button type="button" onClick={nav.goNext} className={control} {...twin(LANDING_ACTIONS.next)}>
+          <button type="button" onClick={nav.goNext} {...twin(LANDING_ACTIONS.next)}>
             {PROXY_LABELS.next}
           </button>
         )}
-        <button type="button" onClick={nav.close} className={control} {...twin(LANDING_ACTIONS.close)}>
+        <button type="button" onClick={nav.close} {...twin(LANDING_ACTIONS.close)}>
           {PROXY_LABELS.close}
         </button>
       </div>

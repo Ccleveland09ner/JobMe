@@ -1,0 +1,302 @@
+{
+ "summary": {
+  "label": "landing GL attribution (full GL wrapper; inflates CPU)",
+  "url": "http://localhost:3999/",
+  "profile": "desktop",
+  "cache": "cold",
+  "chrome": "Chrome/159.0.8154.110",
+  "runs": 1,
+  "glMsAtSettle": {
+   "median": 2997,
+   "min": 2997,
+   "max": 2997
+  },
+  "programs": {
+   "median": 36,
+   "min": 36,
+   "max": 36
+  },
+  "idleGlMsPerS": {
+   "median": 157,
+   "min": 157,
+   "max": 157
+  },
+  "ttfb": {
+   "median": 371,
+   "min": 371,
+   "max": 371
+  },
+  "fcp": {
+   "median": 948,
+   "min": 948,
+   "max": 948
+  },
+  "lcp": {
+   "median": 948,
+   "min": 948,
+   "max": 948
+  },
+  "cls": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "domContentLoaded": {
+   "median": 495,
+   "min": 495,
+   "max": 495
+  },
+  "load": {
+   "median": 619,
+   "min": 619,
+   "max": 619
+  },
+  "longTasks": {
+   "median": 14,
+   "min": 14,
+   "max": 14
+  },
+  "longestTask": {
+   "median": 2369,
+   "min": 2369,
+   "max": 2369
+  },
+  "tbtApprox": {
+   "median": 3968,
+   "min": 3968,
+   "max": 3968
+  },
+  "firstDrawMs": {
+   "median": 2278,
+   "min": 2278,
+   "max": 2278
+  },
+  "requests": {
+   "median": 44,
+   "min": 44,
+   "max": 44
+  },
+  "transferKB": {
+   "median": 1519,
+   "min": 1519,
+   "max": 1519
+  },
+  "idleRenderedFps": {
+   "median": 30,
+   "min": 30,
+   "max": 30
+  },
+  "idleDrawsPerFrame": {
+   "median": 996,
+   "min": 996,
+   "max": 996
+  },
+  "idleTrisPerFrame": {
+   "median": 695382,
+   "min": 695382,
+   "max": 695382
+  },
+  "idleMainThreadMsPerS": {
+   "median": 741,
+   "min": 741,
+   "max": 741
+  },
+  "idleScriptMsPerS": {
+   "median": 695,
+   "min": 695,
+   "max": 695
+  },
+  "jsHeapMB": {
+   "median": 22.5,
+   "min": 22.5,
+   "max": 22.5
+  },
+  "domNodes": {
+   "median": 96,
+   "min": 96,
+   "max": 96
+  }
+ },
+ "results": [
+  {
+   "run": 0,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 371,
+   "fcp": 948,
+   "lcp": 948,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 495,
+   "load": 619,
+   "longTasks": 14,
+   "longestTask": 2369,
+   "tbtApprox": 3968,
+   "firstDrawMs": 2278,
+   "drawsAtSettle": 120564,
+   "trisAtSettle": 84142158,
+   "requests": 44,
+   "transferKB": 1519,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5461
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16363
+    },
+    "Script": {
+     "n": 18,
+     "bytes": 586040
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 30,
+   "idleDrawsPerFrame": 996,
+   "idleTrisPerFrame": 695382,
+   "idleMainThreadMsPerS": 741,
+   "idleScriptMsPerS": 695,
+   "jsHeapMB": 22.5,
+   "domNodes": 96,
+   "longTaskList": [
+    [
+     554,
+     55
+    ],
+    [
+     676,
+     285
+    ],
+    [
+     1020,
+     106
+    ],
+    [
+     1344,
+     111
+    ],
+    [
+     2293,
+     312
+    ],
+    [
+     2605,
+     71
+    ],
+    [
+     2716,
+     56
+    ],
+    [
+     2999,
+     98
+    ],
+    [
+     3359,
+     816
+    ],
+    [
+     4176,
+     88
+    ],
+    [
+     4264,
+     95
+    ],
+    [
+     5515,
+     391
+    ],
+    [
+     6445,
+     2369
+    ],
+    [
+     8816,
+     55
+    ]
+   ],
+   "glMsAtSettle": 2997,
+   "programs": 36,
+   "texUploads": 1980,
+   "slowGl": [
+    [
+     5515,
+     389,
+     "getProgramParameter",
+     "0x91b1 linkedAt=4357",
+     "proto.<computed> [as getProgramParameter] (<anon | tv.isReady (28nyo8lo0pwcn.js:318:2474) | 28nyo8lo0pwcn.js:342:38864 | Set.forEach (<anonymous>) | r (28nyo8lo0pwcn.js:342:38799)"
+    ],
+    [
+     6935,
+     275,
+     "texSubImage3D",
+     "0x0",
+     "proto.<computed> [as texSubImage3D] (<anonymous> | Object.texSubImage3D (28nyo8lo0pwcn.js:318:42293 | F (28nyo8lo0pwcn.js:318:58246) | tk.setTexture2DArray (28nyo8lo0pwcn.js:318:66056 | e0.eF [as setValue] (28nyo8lo0pwcn.js:296:5757) | e5.setValue (28nyo8lo0pwcn.js:296:9628) | Object.update (28nyo8lo0pwcn.js:250:6527) | 28nyo8lo0pwcn.js:342:34604 | tZ.renderBufferDirect (28nyo8lo0pwcn.js:342:3644 | n (28nyo8lo0pwcn.js:318:31993) | n (28nyo8lo0pwcn.js:318:32114) | n (28nyo8lo0pwcn.js:318:32114) | n (28nyo8lo0pwcn.js:318:32114) | tO.render (28nyo8lo0pwcn.js:318:32130) | tZ.render (28nyo8lo0pwcn.js:342:47659) | Object.frame (28nyo8lo0pwcn.js:353:39119) | Object.current (45ciyn0j96myt.js:1:5973) | ro (28nyo8lo0pwcn.js:353:12571) | rc (28nyo8lo0pwcn.js:353:13019)"
+    ],
+    [
+     7245,
+     179,
+     "texSubImage2D",
+     "0x0",
+     "proto.<computed> [as texSubImage2D] (<anonymous> | Object.texSubImage2D (28nyo8lo0pwcn.js:318:42194 | 28nyo8lo0pwcn.js:318:55361 | F (28nyo8lo0pwcn.js:318:56251) | tk.E [as setTexture2D] (28nyo8lo0pwcn.js:318:505 | e0.eI [as setValue] (28nyo8lo0pwcn.js:296:5366) | e5.upload (28nyo8lo0pwcn.js:296:9807) | 28nyo8lo0pwcn.js:342:36000 | tZ.renderBufferDirect (28nyo8lo0pwcn.js:342:3644 | e9 (28nyo8lo0pwcn.js:342:42853) | e4 (28nyo8lo0pwcn.js:342:42349) | e2 (28nyo8lo0pwcn.js:342:40325) | tZ.render (28nyo8lo0pwcn.js:342:48001) | Object.frame (28nyo8lo0pwcn.js:353:39119) | Object.current (45ciyn0j96myt.js:1:5973) | ro (28nyo8lo0pwcn.js:353:12571) | rc (28nyo8lo0pwcn.js:353:13019)"
+    ],
+    [
+     7538,
+     588,
+     "texSubImage2D",
+     "0x0",
+     "proto.<computed> [as texSubImage2D] (<anonymous> | Object.texSubImage2D (28nyo8lo0pwcn.js:318:42194 | F (28nyo8lo0pwcn.js:318:59820) | tk.E [as setTexture2D] (28nyo8lo0pwcn.js:318:505 | e0.eI [as setValue] (28nyo8lo0pwcn.js:296:5366) | e5.upload (28nyo8lo0pwcn.js:296:9807) | 28nyo8lo0pwcn.js:342:36000 | tZ.renderBufferDirect (28nyo8lo0pwcn.js:342:3644 | e9 (28nyo8lo0pwcn.js:342:42853) | e4 (28nyo8lo0pwcn.js:342:42349) | e2 (28nyo8lo0pwcn.js:342:40325) | tZ.render (28nyo8lo0pwcn.js:342:48001) | Object.frame (28nyo8lo0pwcn.js:353:39119) | Object.current (45ciyn0j96myt.js:1:5973) | ro (28nyo8lo0pwcn.js:353:12571) | rc (28nyo8lo0pwcn.js:353:13019)"
+    ],
+    [
+     8129,
+     642,
+     "texSubImage2D",
+     "0x0",
+     "proto.<computed> [as texSubImage2D] (<anonymous> | Object.texSubImage2D (28nyo8lo0pwcn.js:318:42194 | F (28nyo8lo0pwcn.js:318:59820) | tk.E [as setTexture2D] (28nyo8lo0pwcn.js:318:505 | e0.eI [as setValue] (28nyo8lo0pwcn.js:296:5366) | e5.upload (28nyo8lo0pwcn.js:296:9807) | 28nyo8lo0pwcn.js:342:36000 | tZ.renderBufferDirect (28nyo8lo0pwcn.js:342:3644 | e9 (28nyo8lo0pwcn.js:342:42853) | e4 (28nyo8lo0pwcn.js:342:42349) | e2 (28nyo8lo0pwcn.js:342:40325) | tZ.render (28nyo8lo0pwcn.js:342:48001) | Object.frame (28nyo8lo0pwcn.js:353:39119) | Object.current (45ciyn0j96myt.js:1:5973) | ro (28nyo8lo0pwcn.js:353:12571) | rc (28nyo8lo0pwcn.js:353:13019)"
+    ]
+   ],
+   "glTop": [
+    "texSubImage2D=1565",
+    "getProgramParameter=395",
+    "texSubImage3D=283",
+    "uniformMatrix4fv=195",
+    "bindVertexArray=105",
+    "drawArrays=89"
+   ],
+   "idleGlMsPerS": 157,
+   "idleTexUploadsPerS": 480,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 56KB /_next/static/chunks/45ciyn0j96myt.js",
+    "Script 269KB /_next/static/chunks/28nyo8lo0pwcn.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3ndq_fkxykbco.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  }
+ ]
+}

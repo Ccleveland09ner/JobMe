@@ -37,13 +37,13 @@ retargeted onto the recruiter's skeleton and baked into the model.
 
 ## Lettering font
 
-`public/fonts/comic-neue-bold.typeface.json` is Comic Neue Bold, converted
+`public/fonts/poppins-bold.typeface.json` is Poppins Bold, converted
 to the three.js typeface format (printable ASCII only) by
 `design/tools/make-typeface.mjs`. It letters the 3D labels and the
 settings board in the building.
 
 ```
-Copyright 2014 The Comic Neue Project Authors (https://github.com/crozynski/comicneue)
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

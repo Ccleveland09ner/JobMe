@@ -76,8 +76,9 @@
   --color-wood-light: #a8774f;
   --color-wood-dark: #5f3c25;
 
-  /* Comic Sans where installed, else Comic Neue (layout.tsx); both only regular and bold. */
-  --font-sans: "Comic Sans MS", "Comic Sans", var(--font-comic-neue), cursive;
+  /* Rubik for body and interface text; Poppins for headings and titles (layout.tsx). */
+  --font-sans: var(--font-rubik);
+  --font-display: var(--font-poppins);
   --font-mono: var(--font-geist-mono);
 
   /* The landing tagline appearing once it is picked (components/building/landing/Tagline). */
@@ -90,27 +91,113 @@
       opacity: 1;
     }
   }
-
-  /* The recruiter's nod as listening starts (components/room/Avatar). */
-  --animate-avatar-nod: avatar-nod 520ms ease-in-out;
-  @keyframes avatar-nod {
-    0%,
-    100% {
-      transform: rotate(0deg) translateY(0);
-    }
-    35% {
-      transform: translateY(3.5px) rotate(1deg);
-    }
-    70% {
-      transform: translateY(-0.5px) rotate(0deg);
-    }
-  }
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/*
+ * The loading screen (components/building/LoadingScreen.tsx) opens from the
+ * centre: a clear circle grows through the black until it fills the screen,
+ * and what is left fades. Reduced motion: a short fade only.
+ */
+/* The clear circle's radius; its soft edge is 18% wide, so below -18% the screen is solid black. */
+@property --loading-open {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -20%;
+}
+.loading-screen {
+  --loading-open: -20%;
+  mask-image: radial-gradient(circle at center, transparent var(--loading-open), black calc(var(--loading-open) + 18%));
+}
+.loading-screen[data-leaving] {
+  --loading-open: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    --loading-open 1.1s cubic-bezier(0.55, 0, 0.45, 1),
+    opacity 0.5s ease-in 0.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen {
+    mask-image: none;
+  }
+  .loading-screen[data-leaving] {
+    transition: opacity 0.3s ease-out;
+  }
+}
+
+/*
+ * The typewriter (components/ui/typewriter.tsx). Its words are stacked in one
+ * grid cell; each character is a box of its own so its step animation can run
+ * on the compositor; words don't break inside, only at their spaces. The
+ * cursor is a bar at a character's right edge. Reduced motion: no typing,
+ * every word shown, one per line.
+ */
+.typewriter {
+  display: inline-grid;
+}
+.typewriter-layer {
+  grid-area: 1 / 1;
+}
+.typewriter-word {
+  white-space: nowrap;
+}
+.typewriter-char {
+  display: inline-block;
+  position: relative;
+  opacity: 0;
+}
+.typewriter-space {
+  position: relative;
+}
+.typewriter-mark {
+  display: inline-block;
+  position: relative;
+  width: 0;
+}
+.typewriter-caret {
+  position: absolute;
+  top: 0.14em;
+  bottom: 0.1em;
+  right: -0.08em;
+  width: 0.07em;
+  background: currentColor;
+  opacity: 0;
+}
+@keyframes typewriter-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-layer {
+    grid-area: auto / 1;
+  }
+  .typewriter-char {
+    animation: none !important;
+    opacity: 1;
+  }
+  .typewriter-caret {
+    display: none;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display), system-ui, sans-serif;
+  }
 }
 
 /*

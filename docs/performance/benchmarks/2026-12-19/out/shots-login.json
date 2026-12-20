@@ -1,0 +1,250 @@
+{
+ "summary": {
+  "label": "shots login",
+  "url": "http://localhost:3999/login",
+  "profile": "desktop",
+  "cache": "cold",
+  "chrome": "Chrome/158.0.8127.108",
+  "runs": 1,
+  "glMsAtSettle": {
+   "median": 10844,
+   "min": 10844,
+   "max": 10844
+  },
+  "programs": {
+   "median": 31,
+   "min": 31,
+   "max": 31
+  },
+  "idleGlMsPerS": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "ttfb": {
+   "median": 238,
+   "min": 238,
+   "max": 238
+  },
+  "fcp": {
+   "median": 9648,
+   "min": 9648,
+   "max": 9648
+  },
+  "lcp": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "cls": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "domContentLoaded": {
+   "median": 358,
+   "min": 358,
+   "max": 358
+  },
+  "load": {
+   "median": 839,
+   "min": 839,
+   "max": 839
+  },
+  "longTasks": {
+   "median": 11,
+   "min": 11,
+   "max": 11
+  },
+  "longestTask": {
+   "median": 6815,
+   "min": 6815,
+   "max": 6815
+  },
+  "tbtApprox": {
+   "median": 7801,
+   "min": 7801,
+   "max": 7801
+  },
+  "firstDrawMs": {
+   "median": 3999,
+   "min": 3999,
+   "max": 3999
+  },
+  "requests": {
+   "median": 45,
+   "min": 45,
+   "max": 45
+  },
+  "transferKB": {
+   "median": 1399,
+   "min": 1399,
+   "max": 1399
+  },
+  "idleRenderedFps": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "idleDrawsPerFrame": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "idleTrisPerFrame": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "idleMainThreadMsPerS": {
+   "median": 15,
+   "min": 15,
+   "max": 15
+  },
+  "idleScriptMsPerS": {
+   "median": 1,
+   "min": 1,
+   "max": 1
+  },
+  "jsHeapMB": {
+   "median": 16.4,
+   "min": 16.4,
+   "max": 16.4
+  },
+  "domNodes": {
+   "median": 142,
+   "min": 142,
+   "max": 142
+  }
+ },
+ "results": [
+  {
+   "run": 0,
+   "finalUrl": "http://localhost:3999/login",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 238,
+   "fcp": 9648,
+   "lcp": 0,
+   "lcpEl": null,
+   "cls": 0,
+   "domContentLoaded": 358,
+   "load": 839,
+   "longTasks": 11,
+   "longestTask": 6815,
+   "tbtApprox": 7801,
+   "firstDrawMs": 3999,
+   "drawsAtSettle": 2637,
+   "trisAtSettle": 1158102,
+   "requests": 45,
+   "transferKB": 1399,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5855
+    },
+    "Stylesheet": {
+     "n": 1,
+     "bytes": 14781
+    },
+    "Font": {
+     "n": 4,
+     "bytes": 63444
+    },
+    "Script": {
+     "n": 19,
+     "bytes": 582750
+    },
+    "Image": {
+     "n": 4,
+     "bytes": 0
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 15,
+     "bytes": 739525
+    }
+   },
+   "idleRenderedFps": 0,
+   "idleDrawsPerFrame": 0,
+   "idleTrisPerFrame": 0,
+   "idleMainThreadMsPerS": 15,
+   "idleScriptMsPerS": 1,
+   "jsHeapMB": 16.4,
+   "domNodes": 142,
+   "longTaskList": [
+    [
+     352,
+     214
+    ],
+    [
+     587,
+     59
+    ],
+    [
+     653,
+     171
+    ],
+    [
+     926,
+     192
+    ],
+    [
+     1135,
+     2416
+    ],
+    [
+     3617,
+     179
+    ],
+    [
+     3851,
+     74
+    ],
+    [
+     4002,
+     3320
+    ],
+    [
+     7322,
+     2301
+    ],
+    [
+     9754,
+     1086
+    ],
+    [
+     10847,
+     6815
+    ]
+   ],
+   "glMsAtSettle": 10844,
+   "programs": 31,
+   "texUploads": 56,
+   "glTop": [
+    "getProgramInfoLog=10587",
+    "texSubImage2D=68",
+    "getShaderInfoLog=37",
+    "shaderSource=25",
+    "getExtension=25",
+    "getProgramParameter=20"
+   ],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 234KB /_next/static/chunks/1zvch0hhpvmnc.js",
+    "Script 54KB /_next/static/chunks/0u6d0zf_1stp5.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/41gyhdjyrd2li.css"
+   ]
+  }
+ ]
+}

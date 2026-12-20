@@ -1,0 +1,30 @@
+{
+ "mode": "nowebgl",
+ "webgl": false,
+ "before": {
+  "url": "/",
+  "buttons": [
+   "Skip to content",
+   "Step inside",
+   "About us",
+   "Guide"
+  ]
+ },
+ "clicked": true,
+ "after2000": {
+  "url": "/login",
+  "email": {
+   "visible": true,
+   "opacity": 0,
+   "inert": false
+  }
+ },
+ "after6000": {
+  "url": "/login",
+  "email": {
+   "visible": true,
+   "opacity": 0,
+   "inert": false
+  }
+ }
+}

@@ -9,7 +9,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { useBuilding, useShow3D } from "@/components/building/BuildingProvider";
+import { useBuilding } from "@/components/building/BuildingProvider";
 import type { BoardNote } from "@/components/building/world";
 import { Button } from "@/components/ui/Button";
 
@@ -38,7 +38,6 @@ function applyFit(box: HTMLElement | null, { scale, height }: Fit) {
 
 export function BoardNotes({ notes }: { notes: NoteContent[] }) {
   const building = useBuilding();
-  const show3D = useShow3D();
   const router = useRouter();
   const focus = building?.focus ?? null;
   const setFocus = building?.setFocus;
@@ -57,29 +56,6 @@ export function BoardNotes({ notes }: { notes: NoteContent[] }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [focus, setFocus, router]);
-
-  if (show3D === false) {
-    return (
-      <div className="pointer-events-auto absolute inset-0 overflow-y-auto px-3 py-8">
-        <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
-          <div className="flex items-center justify-between gap-3">
-            <h1 className="text-2xl font-bold uppercase tracking-[0.25em] text-ink">Settings</h1>
-            <Button variant="secondary" size="sm" onClick={() => router.push("/dashboard")}>
-              Back to the desk
-            </Button>
-          </div>
-          {notes.map((n) => (
-            <section key={n.name} aria-labelledby={`note-${n.name}`} className="rounded-md border-[3px] border-ink bg-paper p-5 text-sm">
-              <h2 id={`note-${n.name}`} className="mb-4 text-lg font-semibold uppercase tracking-wide text-ink">
-                {n.title}
-              </h2>
-              {n.content}
-            </section>
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <>

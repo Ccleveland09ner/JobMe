@@ -17,6 +17,7 @@ import { useReceptionist } from "@/components/receptionist/ReceptionistProvider"
 import { RECRUITER_MODEL, RecruiterModel } from "@/components/room/Recruiter3D";
 import type { Speaker } from "@/components/room/types";
 import { LETTERING_FONT } from "@/components/three/lettering";
+import { ScenePreparer, WithStudioEnvironment } from "@/components/three/ScenePreparer";
 
 import { useBuilding } from "./BuildingProvider";
 import { CameraRig } from "./CameraRig";
@@ -35,8 +36,17 @@ import { RECRUITER, SECRETARY } from "./world";
 
 const INSIDE: ReadonlySet<Station> = new Set(["desk", "corridor", "room"]);
 
-/** Neutral tone mapping keeps the palette as it is and only softens highlights. */
-const GL = { antialias: true, toneMapping: NeutralToneMapping } as const;
+/**
+ * Neutral tone mapping keeps the palette as it is and only softens highlights.
+ * In production, three doesn't read each program's logs after linking: that read
+ * waits for the driver to finish compiling. Set with the renderer, before any
+ * material (or the studio environment's PMREM pass) is compiled.
+ */
+const GL = {
+  antialias: true,
+  toneMapping: NeutralToneMapping,
+  "debug-checkShaderErrors": process.env.NODE_ENV !== "production",
+} as const;
 
 export default function BuildingCanvas() {
   const building = useBuilding();
@@ -60,7 +70,7 @@ export default function BuildingCanvas() {
   useEffect(() => () => void (document.body.style.cursor = ""), []);
 
   if (!building) return null;
-  const { state, dispatch, speaker, held } = building;
+  const { state, speaker, held, setSceneShown } = building;
   const { station, target, holding } = state;
 
   const frontDoorsOpen = INSIDE.has(station) || (target !== null && INSIDE.has(target));
@@ -78,38 +88,41 @@ export default function BuildingCanvas() {
       dpr={[1, 2]}
       camera={{ near: 0.05, far: 120 }}
       onCreated={({ gl }) => {
-        const el = gl.domElement;
-        el.addEventListener("webglcontextlost", (e) => {
-          e.preventDefault(); // allow the browser to restore it
-          dispatch({ type: "CONTEXT_LOST" });
-        });
-        el.addEventListener("webglcontextrestored", () => dispatch({ type: "CONTEXT_RESTORED" }));
+        // Let the browser restore a lost context; three rebuilds its GPU state when it does.
+        gl.domElement.addEventListener("webglcontextlost", (e) => e.preventDefault());
       }}
     >
-      {/* The sky by the visitor's time of day, and fog in its horizon's colour. */}
-      <Sky />
-      <Lighting />
-
-      <Street doorsOpen={frontDoorsOpen} />
-      <LandingScene />
-      <Lobby />
-      <Corridor doorOpen={roomDoorOpen} />
-      <InterviewRoomScene speaker={speaker} />
-
+      {/* The building waits for its studio lighting, built without stalling the page (three/environment.ts). */}
       <Suspense fallback={null}>
-        <RecruiterModel
-          speaker={secretary}
-          look={RECEPTIONIST_LOOK}
-          // Still while the user reads something from the desk (the scene can rest), unless she is talking.
-          animate={station === "desk" && target === null && (held.phase !== "open" || talking)}
-          position={[SECRETARY.x, 0, SECRETARY.z]}
-          onReady={receptionist?.setReady}
-        />
-        <RecruiterModel
-          speaker={speaker}
-          animate={station === "room" && target === null}
-          position={[RECRUITER.x, 0, RECRUITER.z]}
-        />
+        <WithStudioEnvironment>
+          {/* The sky by the visitor's time of day, and fog in its horizon's colour. */}
+          <Sky />
+          <Lighting />
+
+          <Street doorsOpen={frontDoorsOpen} />
+          <LandingScene />
+          <Lobby />
+          <Corridor doorOpen={roomDoorOpen} />
+          <InterviewRoomScene speaker={speaker} />
+
+          <Suspense fallback={null}>
+            <RecruiterModel
+              speaker={secretary}
+              look={RECEPTIONIST_LOOK}
+              // Still while the user reads something from the desk (the scene can rest), unless she is talking.
+              animate={station === "desk" && target === null && (held.phase !== "open" || talking)}
+              position={[SECRETARY.x, 0, SECRETARY.z]}
+              onReady={receptionist?.setReady}
+            />
+            <RecruiterModel
+              speaker={speaker}
+              animate={station === "room" && target === null}
+              position={[RECRUITER.x, 0, RECRUITER.z]}
+            />
+          </Suspense>
+          {/* Draws the building once its shaders are compiled (three/prepare.ts); the pages show with its first frame. */}
+          <ScenePreparer onFirstDraw={() => setSceneShown()} />
+        </WithStudioEnvironment>
       </Suspense>
 
       <CameraRig />

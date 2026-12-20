@@ -1,0 +1,114 @@
+{
+ "url": "http://localhost:3999/",
+ "js": [
+  {
+   "file": "310vm2bl3xxpt.js",
+   "bytes": 5362,
+   "usedPct": 62
+  },
+  {
+   "file": "2mdolztdas6eu.js",
+   "bytes": 24674,
+   "usedPct": 56
+  },
+  {
+   "file": "1a6d2o3hbzppk.js",
+   "bytes": 29478,
+   "usedPct": 52
+  },
+  {
+   "file": "06z9j7lk94lr4.js",
+   "bytes": 36519,
+   "usedPct": 35
+  },
+  {
+   "file": "turbopack-2af_sm969__60.js",
+   "bytes": 9787,
+   "usedPct": 53
+  },
+  {
+   "file": "3fntmmi971322.js",
+   "bytes": 14375,
+   "usedPct": 43
+  },
+  {
+   "file": "1lyv35rih-4tu.js",
+   "bytes": 128765,
+   "usedPct": 31
+  },
+  {
+   "file": "28s9mhr8ced_7.js",
+   "bytes": 11480,
+   "usedPct": 39
+  },
+  {
+   "file": "34wvn5zw0a69w.js",
+   "bytes": 204596,
+   "usedPct": 39
+  },
+  {
+   "file": "1op_resi797m7.js",
+   "bytes": 314,
+   "usedPct": 89
+  },
+  {
+   "file": "22i43cg4l4-dq.js",
+   "bytes": 8868,
+   "usedPct": 1
+  },
+  {
+   "file": "1gb35c3a10t03.js",
+   "bytes": 61850,
+   "usedPct": 60
+  },
+  {
+   "file": "2v2jdt970p9xw.js",
+   "bytes": 19863,
+   "usedPct": 38
+  },
+  {
+   "file": "1y41sonua2lad.js",
+   "bytes": 258312,
+   "usedPct": 4
+  },
+  {
+   "file": "1zvch0hhpvmnc.js",
+   "bytes": 910562,
+   "usedPct": 49
+  },
+  {
+   "file": "2akdol8s6yo2o.js",
+   "bytes": 4038,
+   "usedPct": 2
+  },
+  {
+   "file": "0tpl_vxkmb9fi.js",
+   "bytes": 15938,
+   "usedPct": 95
+  },
+  {
+   "file": "07_ds6fnqs7nk.js",
+   "bytes": 115134,
+   "usedPct": 69
+  },
+  {
+   "file": "0u6d0zf_1stp5.js",
+   "bytes": 157081,
+   "usedPct": 56
+  }
+ ],
+ "css": [
+  {
+   "sheet": "style-sheet-9612-1",
+   "textBytes": 71920,
+   "ruleBytes": 52787,
+   "usedPct": 100
+  },
+  {
+   "sheet": "style-sheet-9612-2",
+   "textBytes": 5658,
+   "ruleBytes": 129,
+   "usedPct": 100
+  }
+ ]
+}

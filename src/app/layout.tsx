@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Comic_Neue, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Poppins, Rubik } from "next/font/google";
 import "./globals.css";
 
-/** Fallback for Comic Sans, which Linux and Android lack. */
-const comicNeue = Comic_Neue({
-  variable: "--font-comic-neue",
-  weight: ["300", "400", "700"],
+/** Body and interface text: a variable font, every weight in one file. */
+const rubik = Rubik({
+  variable: "--font-rubik",
+  subsets: ["latin"],
+});
+
+/** Headings, the landing title and the loading screen (globals.css --font-display). */
+const poppins = Poppins({
+  variable: "--font-poppins",
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
 });
 
@@ -24,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${comicNeue.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${rubik.variable} ${poppins.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

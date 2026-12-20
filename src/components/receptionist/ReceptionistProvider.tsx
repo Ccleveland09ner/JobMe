@@ -207,7 +207,8 @@ export function ReceptionistProvider({ children }: { children: ReactNode }) {
   // A greeting is owed once per sign-in (greeting.ts): coming back from an interview owes none.
   const cameraAt = building?.cameraAt ?? null;
   const leaving = building?.leaving ?? false;
-  const show3D = building?.show3D ?? false;
+  // She greets in the building as drawn, not before it shows.
+  const shown = building?.sceneShown ?? false;
   const owed = useGreetingOwed();
   // A sign-in may be someone else: ask who's arrived afresh.
   useEffect(() => {
@@ -215,7 +216,7 @@ export function ReceptionistProvider({ children }: { children: ReactNode }) {
   }, [owed]);
   const greeting = useRef(false);
   useEffect(() => {
-    if (cameraAt !== "desk" || !owed || leaving || !show3D || !ready || greeting.current) return;
+    if (cameraAt !== "desk" || !owed || leaving || !shown || !ready || greeting.current) return;
     const timer = setTimeout(() => {
       greeting.current = true;
       spendGreeting();
@@ -224,7 +225,7 @@ export function ReceptionistProvider({ children }: { children: ReactNode }) {
       });
     }, GREET_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [cameraAt, owed, leaving, show3D, ready, greet]);
+  }, [cameraAt, owed, leaving, shown, ready, greet]);
 
   // Signed out (or the sign-out given up): the goodbye's hush lifts, for the next visit.
   useEffect(() => {
@@ -235,17 +236,13 @@ export function ReceptionistProvider({ children }: { children: ReactNode }) {
 
   // On the way to the desk with a greeting owed, the music waits for her (she hushes it herself once she starts).
   const heading = building ? (building.state.target ?? building.state.station) : null;
-  const waitingToGreet = owed && heading === "desk" && !leaving && show3D && (ready || loading);
+  const waitingToGreet = owed && heading === "desk" && !leaving && shown && (ready || loading);
   useEffect(() => (waitingToGreet ? hushMusic() : undefined), [waitingToGreet]);
 
   // Walking out of reception (to the corridor, the room) cuts a greeting short.
   useEffect(() => {
     if (heading && !RECEPTION.has(heading) && machine.current.purpose === "greeting") cut();
   }, [heading, cut]);
-  // The 3D building gone (a lost context): no one left to speak.
-  useEffect(() => {
-    if (!show3D) cut();
-  }, [show3D, cut]);
 
   // Arrivals at the desk, for the goodbye's walk back to it.
   const atDesk = useRef<(() => void)[]>([]);
@@ -258,7 +255,7 @@ export function ReceptionistProvider({ children }: { children: ReactNode }) {
   // Signing out: back at the desk, she says goodbye, and only then does the user leave.
   const farewell = useCallback(async () => {
     const b = latest.current.building;
-    if (!b?.show3D || !ready) return;
+    if (!b?.sceneShown || !ready) return;
     if (machine.current.phase !== "idle") {
       cut();
       await within(

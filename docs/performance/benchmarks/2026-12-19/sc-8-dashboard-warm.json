@@ -1,0 +1,11 @@
+{
+ "label": "/dashboard (desk), signed in, desktop, warm repeat visit",
+ "url": "http://localhost:3999/dashboard",
+ "runs": 5,
+ "profile": "desktop",
+ "cache": "warm",
+ "settleMs": 15000,
+ "idleMs": 5000,
+ "gpu": true,
+ "cookie": "MINT"
+}

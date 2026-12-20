@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * The room's mic for the keyboard and screen readers when the 3D desk mic is
- * the one on screen: a real button with TableMic's names and states, drawing
+ * The room's mic for the keyboard and screen readers: the 3D desk mic is the
+ * one on screen, and this is a real button with its names and states, drawing
  * nothing of its own, pinned over the 3D mic each frame (ScreenAnchor "mic"
  * in scene/DeskMic.tsx). Clicks go through to the 3D mic; tabbing to it rings
  * the 3D mic. Rendered into the body, so the page's layout (a blurred panel,
@@ -14,8 +14,14 @@ import { createPortal } from "react-dom";
 
 import { useBuilding } from "@/components/building/BuildingProvider";
 
-import { MIC_LABEL } from "./TableMic";
 import type { MicState } from "./types";
+
+/** The mic's accessible name, by state. */
+export const MIC_LABEL: Record<Exclude<MicState, "off">, string> = {
+  disabled: "Microphone unavailable while the interviewer is speaking",
+  ready: "Start answering",
+  recording: "Send answer",
+};
 
 export function PinnedMic({ state, onToggle }: { state: Exclude<MicState, "off">; onToggle: () => void }) {
   const setAnchor = useBuilding()?.setAnchor;

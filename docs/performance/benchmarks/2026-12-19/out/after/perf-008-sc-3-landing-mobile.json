@@ -1,0 +1,1018 @@
+{
+ "summary": {
+  "label": "landing, mobile emulation (4x CPU, 150ms RTT, 1.6Mbps), cold",
+  "url": "http://localhost:3999/",
+  "profile": "mobile",
+  "cache": "cold",
+  "chrome": "Chrome/159.0.8154.110",
+  "runs": 5,
+  "glMsAtSettle": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "programs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "idleGlMsPerS": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "ttfb": {
+   "median": 153,
+   "min": 153,
+   "max": 322
+  },
+  "fcp": {
+   "median": 1404,
+   "min": 1328,
+   "max": 1516
+  },
+  "lcp": {
+   "median": 1404,
+   "min": 1328,
+   "max": 1516
+  },
+  "cls": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "domContentLoaded": {
+   "median": 1136,
+   "min": 1115,
+   "max": 1296
+  },
+  "load": {
+   "median": 2729,
+   "min": 2580,
+   "max": 3357
+  },
+  "longTasks": {
+   "median": 18,
+   "min": 15,
+   "max": 41
+  },
+  "longestTask": {
+   "median": 14856,
+   "min": 7771,
+   "max": 21600
+  },
+  "tbtApprox": {
+   "median": 24034,
+   "min": 21875,
+   "max": 37222
+  },
+  "firstDrawMs": {
+   "median": 7182,
+   "min": 6582,
+   "max": 9521
+  },
+  "requests": {
+   "median": 44,
+   "min": 44,
+   "max": 44
+  },
+  "transferKB": {
+   "median": 1517,
+   "min": 1517,
+   "max": 1517
+  },
+  "idleRenderedFps": {
+   "median": 2.9,
+   "min": 1.1,
+   "max": 15
+  },
+  "idleDrawsPerFrame": {
+   "median": 930,
+   "min": 889,
+   "max": 969
+  },
+  "idleTrisPerFrame": {
+   "median": 682670,
+   "min": 277424,
+   "max": 694732
+  },
+  "idleMainThreadMsPerS": {
+   "median": 1432,
+   "min": 919,
+   "max": 3080
+  },
+  "idleScriptMsPerS": {
+   "median": 1401,
+   "min": 854,
+   "max": 3004
+  },
+  "jsHeapMB": {
+   "median": 27.9,
+   "min": 19,
+   "max": 36.3
+  },
+  "domNodes": {
+   "median": 95,
+   "min": 94,
+   "max": 96
+  }
+ },
+ "results": [
+  {
+   "run": 0,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 153,
+   "fcp": 1328,
+   "lcp": 1328,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 1115,
+   "load": 2580,
+   "longTasks": 18,
+   "longestTask": 9747,
+   "tbtApprox": 21875,
+   "firstDrawMs": 6872,
+   "drawsAtSettle": 8090,
+   "trisAtSettle": 2902998,
+   "requests": 44,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5465
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16363
+    },
+    "Script": {
+     "n": 18,
+     "bytes": 584592
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 14.3,
+   "idleDrawsPerFrame": 930,
+   "idleTrisPerFrame": 682670,
+   "idleMainThreadMsPerS": 1490,
+   "idleScriptMsPerS": 1418,
+   "jsHeapMB": 29,
+   "domNodes": 95,
+   "longTaskList": [
+    [
+     1114,
+     66
+    ],
+    [
+     1208,
+     83
+    ],
+    [
+     2311,
+     240
+    ],
+    [
+     4577,
+     1685
+    ],
+    [
+     6373,
+     212
+    ],
+    [
+     6873,
+     7836
+    ],
+    [
+     14714,
+     1812
+    ],
+    [
+     16581,
+     89
+    ],
+    [
+     16671,
+     282
+    ],
+    [
+     16964,
+     109
+    ],
+    [
+     17075,
+     159
+    ],
+    [
+     17302,
+     71
+    ],
+    [
+     17415,
+     105
+    ],
+    [
+     17542,
+     111
+    ],
+    [
+     17715,
+     69
+    ],
+    [
+     17906,
+     63
+    ],
+    [
+     17973,
+     9747
+    ],
+    [
+     27730,
+     85
+    ]
+   ],
+   "glMsAtSettle": 0,
+   "programs": 0,
+   "texUploads": 0,
+   "glTop": [],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 55KB /_next/static/chunks/3s9e4mlts4fmb.js",
+    "Script 268KB /_next/static/chunks/1uy3hygw-5e0b.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3ndq_fkxykbco.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  },
+  {
+   "run": 1,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 153,
+   "fcp": 1388,
+   "lcp": 1388,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 1136,
+   "load": 2729,
+   "longTasks": 41,
+   "longestTask": 7771,
+   "tbtApprox": 22206,
+   "firstDrawMs": 7182,
+   "drawsAtSettle": 15858,
+   "trisAtSettle": 11606326,
+   "requests": 44,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5465
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16363
+    },
+    "Script": {
+     "n": 18,
+     "bytes": 584592
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 15,
+   "idleDrawsPerFrame": 930,
+   "idleTrisPerFrame": 682670,
+   "idleMainThreadMsPerS": 919,
+   "idleScriptMsPerS": 854,
+   "jsHeapMB": 36.3,
+   "domNodes": 96,
+   "longTaskList": [
+    [
+     1135,
+     86
+    ],
+    [
+     1233,
+     113
+    ],
+    [
+     2375,
+     325
+    ],
+    [
+     2841,
+     84
+    ],
+    [
+     4758,
+     2141
+    ],
+    [
+     7213,
+     2712
+    ],
+    [
+     10067,
+     292
+    ],
+    [
+     10421,
+     116
+    ],
+    [
+     10539,
+     135
+    ],
+    [
+     10677,
+     81
+    ],
+    [
+     10761,
+     87
+    ],
+    [
+     11090,
+     309
+    ],
+    [
+     11415,
+     112
+    ],
+    [
+     11558,
+     121
+    ],
+    [
+     11794,
+     86
+    ],
+    [
+     11960,
+     145
+    ],
+    [
+     12122,
+     193
+    ],
+    [
+     12333,
+     700
+    ],
+    [
+     13036,
+     57
+    ],
+    [
+     13097,
+     197
+    ],
+    [
+     13403,
+     266
+    ],
+    [
+     13722,
+     67
+    ],
+    [
+     13792,
+     53
+    ],
+    [
+     13868,
+     105
+    ],
+    [
+     13975,
+     53
+    ],
+    [
+     14042,
+     269
+    ],
+    [
+     14320,
+     78
+    ],
+    [
+     14400,
+     75
+    ],
+    [
+     14495,
+     280
+    ],
+    [
+     14812,
+     125
+    ],
+    [
+     14938,
+     6379
+    ],
+    [
+     21319,
+     7771
+    ],
+    [
+     29150,
+     239
+    ],
+    [
+     29391,
+     88
+    ],
+    [
+     29655,
+     54
+    ],
+    [
+     29721,
+     71
+    ],
+    [
+     29804,
+     50
+    ],
+    [
+     29871,
+     57
+    ],
+    [
+     29938,
+     72
+    ],
+    [
+     30021,
+     53
+    ],
+    [
+     30076,
+     58
+    ]
+   ],
+   "glMsAtSettle": 0,
+   "programs": 0,
+   "texUploads": 0,
+   "glTop": [],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 55KB /_next/static/chunks/3s9e4mlts4fmb.js",
+    "Script 268KB /_next/static/chunks/1uy3hygw-5e0b.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3ndq_fkxykbco.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  },
+  {
+   "run": 2,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 153,
+   "fcp": 1404,
+   "lcp": 1404,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 1135,
+   "load": 2631,
+   "longTasks": 33,
+   "longestTask": 21600,
+   "tbtApprox": 37222,
+   "firstDrawMs": 6582,
+   "drawsAtSettle": 1908,
+   "trisAtSettle": 1366276,
+   "requests": 44,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5465
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16363
+    },
+    "Script": {
+     "n": 18,
+     "bytes": 584592
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 1.8,
+   "idleDrawsPerFrame": 930,
+   "idleTrisPerFrame": 682670,
+   "idleMainThreadMsPerS": 3080,
+   "idleScriptMsPerS": 3004,
+   "jsHeapMB": 19,
+   "domNodes": 95,
+   "longTaskList": [
+    [
+     1134,
+     98
+    ],
+    [
+     1259,
+     105
+    ],
+    [
+     2346,
+     261
+    ],
+    [
+     2649,
+     175
+    ],
+    [
+     2878,
+     77
+    ],
+    [
+     4805,
+     1618
+    ],
+    [
+     6579,
+     2914
+    ],
+    [
+     9512,
+     52
+    ],
+    [
+     9754,
+     51
+    ],
+    [
+     9858,
+     269
+    ],
+    [
+     10229,
+     96
+    ],
+    [
+     10336,
+     121
+    ],
+    [
+     10676,
+     68
+    ],
+    [
+     10801,
+     126
+    ],
+    [
+     10929,
+     73
+    ],
+    [
+     11008,
+     115
+    ],
+    [
+     11125,
+     83
+    ],
+    [
+     11212,
+     222
+    ],
+    [
+     11438,
+     871
+    ],
+    [
+     12364,
+     84
+    ],
+    [
+     12456,
+     155
+    ],
+    [
+     12691,
+     86
+    ],
+    [
+     12780,
+     58
+    ],
+    [
+     12872,
+     121
+    ],
+    [
+     12997,
+     51
+    ],
+    [
+     13062,
+     194
+    ],
+    [
+     13258,
+     100
+    ],
+    [
+     13362,
+     61
+    ],
+    [
+     13444,
+     82
+    ],
+    [
+     13530,
+     52
+    ],
+    [
+     13943,
+     7619
+    ],
+    [
+     21563,
+     1317
+    ],
+    [
+     22881,
+     21600
+    ]
+   ],
+   "glMsAtSettle": 0,
+   "programs": 0,
+   "texUploads": 0,
+   "glTop": [],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 55KB /_next/static/chunks/3s9e4mlts4fmb.js",
+    "Script 268KB /_next/static/chunks/1uy3hygw-5e0b.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3otb18ql9qt47.css",
+    "/_next/static/chunks/3ndq_fkxykbco.css"
+   ]
+  },
+  {
+   "run": 3,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 322,
+   "fcp": 1516,
+   "lcp": 1516,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 1296,
+   "load": 3357,
+   "longTasks": 15,
+   "longestTask": 17795,
+   "tbtApprox": 27569,
+   "firstDrawMs": 8959,
+   "drawsAtSettle": 1826,
+   "trisAtSettle": 555784,
+   "requests": 44,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5465
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16363
+    },
+    "Script": {
+     "n": 18,
+     "bytes": 584592
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 1.1,
+   "idleDrawsPerFrame": 889,
+   "idleTrisPerFrame": 277424,
+   "idleMainThreadMsPerS": 1298,
+   "idleScriptMsPerS": 1021,
+   "jsHeapMB": 27.9,
+   "domNodes": 94,
+   "longTaskList": [
+    [
+     1295,
+     71
+    ],
+    [
+     1394,
+     72
+    ],
+    [
+     2517,
+     818
+    ],
+    [
+     3385,
+     405
+    ],
+    [
+     3895,
+     51
+    ],
+    [
+     3949,
+     311
+    ],
+    [
+     4598,
+     51
+    ],
+    [
+     4852,
+     93
+    ],
+    [
+     4946,
+     63
+    ],
+    [
+     6055,
+     2407
+    ],
+    [
+     8602,
+     132
+    ],
+    [
+     8967,
+     17795
+    ],
+    [
+     26763,
+     5556
+    ],
+    [
+     32320,
+     57
+    ],
+    [
+     32425,
+     480
+    ]
+   ],
+   "glMsAtSettle": 0,
+   "programs": 0,
+   "texUploads": 0,
+   "glTop": [],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 55KB /_next/static/chunks/3s9e4mlts4fmb.js",
+    "Script 268KB /_next/static/chunks/1uy3hygw-5e0b.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3ndq_fkxykbco.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  },
+  {
+   "run": 4,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 194,
+   "fcp": 1444,
+   "lcp": 1444,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 1189,
+   "load": 2775,
+   "longTasks": 17,
+   "longestTask": 14856,
+   "tbtApprox": 24034,
+   "firstDrawMs": 9521,
+   "drawsAtSettle": 6271,
+   "trisAtSettle": 1942904,
+   "requests": 44,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5465
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16363
+    },
+    "Script": {
+     "n": 18,
+     "bytes": 584592
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 2.9,
+   "idleDrawsPerFrame": 969,
+   "idleTrisPerFrame": 694732,
+   "idleMainThreadMsPerS": 1432,
+   "idleScriptMsPerS": 1401,
+   "jsHeapMB": 25.2,
+   "domNodes": 95,
+   "longTaskList": [
+    [
+     1189,
+     57
+    ],
+    [
+     1293,
+     103
+    ],
+    [
+     2392,
+     364
+    ],
+    [
+     2796,
+     305
+    ],
+    [
+     3123,
+     121
+    ],
+    [
+     3487,
+     141
+    ],
+    [
+     3634,
+     425
+    ],
+    [
+     4362,
+     51
+    ],
+    [
+     4575,
+     58
+    ],
+    [
+     4738,
+     146
+    ],
+    [
+     4884,
+     138
+    ],
+    [
+     5760,
+     3111
+    ],
+    [
+     8875,
+     57
+    ],
+    [
+     9129,
+     152
+    ],
+    [
+     9513,
+     14856
+    ],
+    [
+     24369,
+     4776
+    ],
+    [
+     29212,
+     83
+    ]
+   ],
+   "glMsAtSettle": 0,
+   "programs": 0,
+   "texUploads": 0,
+   "glTop": [],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 55KB /_next/static/chunks/3s9e4mlts4fmb.js",
+    "Script 268KB /_next/static/chunks/1uy3hygw-5e0b.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3ndq_fkxykbco.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  }
+ ]
+}

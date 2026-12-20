@@ -55,12 +55,6 @@ describe("buildingReducer", () => {
   it("teleports on an unrelated route change", () => {
     expect(run(initialBuilding("room"), { type: "ROUTE", station: "desk" })).toMatchObject({ station: "desk", target: null });
   });
-
-  it("falls back to the illustrated building on context loss and back on restore", () => {
-    const lost = run(initialBuilding("desk"), { type: "CONTEXT_LOST" });
-    expect(lost.render).toBe("illustrated");
-    expect(run(lost, { type: "CONTEXT_RESTORED" }).render).toBe("3d");
-  });
 });
 
 describe("stations", () => {

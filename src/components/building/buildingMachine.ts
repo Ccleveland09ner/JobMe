@@ -6,8 +6,6 @@
 
 import type { Station } from "./stations";
 
-export type Render = "3d" | "illustrated";
-
 export interface BuildingState {
   /** Where the camera is settled, or last settled. */
   station: Station;
@@ -19,7 +17,6 @@ export interface BuildingState {
   returning: boolean;
   /** A user-facing, already-sanitised message from the last failed walk. */
   failure: string | null;
-  render: Render;
   /** Bumped on every new walk, so the camera can tell walks apart. */
   walkId: number;
 }
@@ -33,12 +30,10 @@ export type BuildingEvent =
   /** The camera reached the end of its path. */
   | { type: "ARRIVE" }
   | { type: "FAIL"; message: string }
-  | { type: "DISMISS_FAILURE" }
-  | { type: "CONTEXT_LOST" }
-  | { type: "CONTEXT_RESTORED" };
+  | { type: "DISMISS_FAILURE" };
 
-export function initialBuilding(station: Station, render: Render = "3d"): BuildingState {
-  return { station, target: null, holding: false, returning: false, failure: null, render, walkId: 0 };
+export function initialBuilding(station: Station): BuildingState {
+  return { station, target: null, holding: false, returning: false, failure: null, walkId: 0 };
 }
 
 export function buildingReducer(state: BuildingState, event: BuildingEvent): BuildingState {
@@ -84,11 +79,5 @@ export function buildingReducer(state: BuildingState, event: BuildingEvent): Bui
 
     case "DISMISS_FAILURE":
       return state.failure === null ? state : { ...state, failure: null };
-
-    case "CONTEXT_LOST":
-      return { ...state, render: "illustrated" };
-
-    case "CONTEXT_RESTORED":
-      return { ...state, render: "3d" };
   }
 }

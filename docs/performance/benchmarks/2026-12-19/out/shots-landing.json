@@ -1,0 +1,236 @@
+{
+ "summary": {
+  "label": "shots landing",
+  "url": "http://localhost:3999/",
+  "profile": "desktop",
+  "cache": "cold",
+  "chrome": "Chrome/158.0.8127.108",
+  "runs": 1,
+  "glMsAtSettle": {
+   "median": 13575,
+   "min": 13575,
+   "max": 13575
+  },
+  "programs": {
+   "median": 37,
+   "min": 37,
+   "max": 37
+  },
+  "idleGlMsPerS": {
+   "median": 56,
+   "min": 56,
+   "max": 56
+  },
+  "ttfb": {
+   "median": 46,
+   "min": 46,
+   "max": 46
+  },
+  "fcp": {
+   "median": 992,
+   "min": 992,
+   "max": 992
+  },
+  "lcp": {
+   "median": 992,
+   "min": 992,
+   "max": 992
+  },
+  "cls": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "domContentLoaded": {
+   "median": 220,
+   "min": 220,
+   "max": 220
+  },
+  "load": {
+   "median": 470,
+   "min": 470,
+   "max": 470
+  },
+  "longTasks": {
+   "median": 7,
+   "min": 7,
+   "max": 7
+  },
+  "longestTask": {
+   "median": 9486,
+   "min": 9486,
+   "max": 9486
+  },
+  "tbtApprox": {
+   "median": 14126,
+   "min": 14126,
+   "max": 14126
+  },
+  "firstDrawMs": {
+   "median": 1372,
+   "min": 1372,
+   "max": 1372
+  },
+  "requests": {
+   "median": 45,
+   "min": 45,
+   "max": 45
+  },
+  "transferKB": {
+   "median": 1517,
+   "min": 1517,
+   "max": 1517
+  },
+  "idleRenderedFps": {
+   "median": 30.5,
+   "min": 30.5,
+   "max": 30.5
+  },
+  "idleDrawsPerFrame": {
+   "median": 1000,
+   "min": 1000,
+   "max": 1000
+  },
+  "idleTrisPerFrame": {
+   "median": 695388,
+   "min": 695388,
+   "max": 695388
+  },
+  "idleMainThreadMsPerS": {
+   "median": 280,
+   "min": 280,
+   "max": 280
+  },
+  "idleScriptMsPerS": {
+   "median": 253,
+   "min": 253,
+   "max": 253
+  },
+  "jsHeapMB": {
+   "median": 43.9,
+   "min": 43.9,
+   "max": 43.9
+  },
+  "domNodes": {
+   "median": 97,
+   "min": 97,
+   "max": 97
+  }
+ },
+ "results": [
+  {
+   "run": 0,
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 46,
+   "fcp": 992,
+   "lcp": 992,
+   "lcpEl": "H1 \"JobMe\"",
+   "cls": 0,
+   "domContentLoaded": 220,
+   "load": 470,
+   "longTasks": 7,
+   "longestTask": 9486,
+   "tbtApprox": 14126,
+   "firstDrawMs": 1372,
+   "drawsAtSettle": 413048,
+   "trisAtSettle": 287196180,
+   "requests": 45,
+   "transferKB": 1517,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 5501
+    },
+    "Font": {
+     "n": 8,
+     "bytes": 183360
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 16339
+    },
+    "Script": {
+     "n": 19,
+     "bytes": 583985
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 737785
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 30.5,
+   "idleDrawsPerFrame": 1000,
+   "idleTrisPerFrame": 695388,
+   "idleMainThreadMsPerS": 280,
+   "idleScriptMsPerS": 253,
+   "jsHeapMB": 43.9,
+   "domNodes": 97,
+   "longTaskList": [
+    [
+     292,
+     135
+    ],
+    [
+     557,
+     197
+    ],
+    [
+     766,
+     239
+    ],
+    [
+     1023,
+     103
+    ],
+    [
+     1367,
+     4644
+    ],
+    [
+     6011,
+     9486
+    ],
+    [
+     15507,
+     93
+    ]
+   ],
+   "glMsAtSettle": 13575,
+   "programs": 37,
+   "texUploads": 6651,
+   "glTop": [
+    "getProgramInfoLog=11133",
+    "uniformMatrix4fv=691",
+    "bindVertexArray=353",
+    "drawArrays=279",
+    "drawElements=183",
+    "texSubImage2D=112"
+   ],
+   "idleGlMsPerS": 56,
+   "idleTexUploadsPerS": 488,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 234KB /_next/static/chunks/1zvch0hhpvmnc.js",
+    "Script 54KB /_next/static/chunks/0u6d0zf_1stp5.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/41gyhdjyrd2li.css",
+    "/_next/static/chunks/3otb18ql9qt47.css"
+   ]
+  }
+ ]
+}

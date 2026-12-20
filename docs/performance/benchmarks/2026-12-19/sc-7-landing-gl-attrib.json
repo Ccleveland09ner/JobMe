@@ -1,0 +1,12 @@
+{
+ "label": "landing GL attribution (full GL wrapper; inflates CPU)",
+ "url": "http://localhost:3999/",
+ "runs": 2,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 15000,
+ "idleMs": 3000,
+ "gpu": true,
+ "instr": "full",
+ "cpuProfile": true
+}

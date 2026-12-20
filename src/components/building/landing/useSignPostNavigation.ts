@@ -32,7 +32,6 @@ export function useSignPostView(): SignPostView {
   const building = useBuilding();
   const focus = building?.focus ?? null;
   const open = isPoster(focus) ? focus : null;
-  const show3D = building?.show3D ?? false;
   const cameraAt = building?.cameraAt ?? null;
 
   // Arrived once the camera has moved (cameraAt null) and come to rest again, for this signpost.
@@ -47,7 +46,7 @@ export function useSignPostView(): SignPostView {
     setMoved(false);
     setArrivedAt(open);
   }
-  const arrived = open !== null && (!show3D || arrivedAt === open);
+  const arrived = open !== null && arrivedAt === open;
   // A safety net: if the camera was never seen moving (reduced motion cuts at once), it has still arrived.
   // A glide that was seen starting is waited for, however slowly it runs.
   useEffect(() => {

@@ -1,0 +1,11 @@
+{
+ "label": "/dashboard (desk), signed in (fake Supabase), desktop, cold",
+ "url": "http://localhost:3999/dashboard",
+ "runs": 5,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 15000,
+ "idleMs": 8000,
+ "gpu": true,
+ "cookie": "MINT"
+}

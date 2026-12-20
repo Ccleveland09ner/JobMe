@@ -1,0 +1,21 @@
+{
+ "label": "shots login",
+ "url": "http://localhost:3999/login",
+ "runs": 1,
+ "profile": "desktop",
+ "cache": "cold",
+ "settleMs": 16000,
+ "idleMs": 4000,
+ "gpu": true,
+ "shots": [
+  800,
+  1500,
+  2500,
+  4000,
+  6000,
+  9000,
+  13000
+ ],
+ "shotDir": "shots",
+ "shotPrefix": "t-login"
+}
