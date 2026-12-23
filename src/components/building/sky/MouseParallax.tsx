@@ -12,13 +12,16 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import type * as THREE from "three";
 
+import { prefersReducedMotion } from "@/lib/frontend/motion";
+
 import { useBuilding } from "../BuildingProvider";
-import { reducedMotion } from "./look";
 
 /** At the screen's edge, in metres. */
 const SHIFT = { x: 0.8, y: 0.4 } as const;
 /** How quickly the camera catches up with the mouse, per second. */
 const DAMPING = 3;
+/** Close enough to the goal to stop easing, in the same units as the offset (about 1 mm). */
+const SETTLED = 1e-3;
 
 export function MouseParallax() {
   const building = useBuilding();
@@ -63,14 +66,15 @@ export function MouseParallax() {
   // After CameraRig has placed the camera this frame.
   useFrame(({ camera }, delta) => {
     const o = offset.current;
-    const on = latest.current && !reducedMotion();
+    const on = latest.current && !prefersReducedMotion();
     const gx = on ? pointer.current.x : 0;
     const gy = on ? pointer.current.y : 0;
     // A long wait between demand frames mustn't snap it.
     const k = 1 - Math.exp(-Math.min(delta, 1 / 30) * DAMPING);
     o.x += (gx - o.x) * k;
     o.y += (gy - o.y) * k;
-    if (Math.abs(gx - o.x) < 1e-4 && Math.abs(gy - o.y) < 1e-4) {
+    // Settled: within a millimetre of the goal, far under a pixel; easing further only spends frames.
+    if (Math.abs(gx - o.x) < SETTLED && Math.abs(gy - o.y) < SETTLED) {
       o.x = gx;
       o.y = gy;
     } else invalidate();

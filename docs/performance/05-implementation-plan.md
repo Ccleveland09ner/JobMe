@@ -1,6 +1,6 @@
 # 05 — Implementation plan
 
-Part of the [JobMe performance audit](README.md). Every task below can be executed independently by an engineer or a coding assistant. **Status (2026-12-19):** the plan is approved. PERF-008 is implemented. PERF-010 has two increments: the second removes the 2D fallback and adds a loading screen, per the product owner. Both tasks carry a **Result** section with measurements. PERF-011 is superseded (no 2D mode remains). The site fonts changed outside PERF-031 (see its note). PERF-028 has a first increment (2026-12-20): texture painting in a Web Worker. Nothing else is implemented yet.
+Part of the [JobMe performance audit](README.md). Every task below can be executed independently by an engineer or a coding assistant. **Status (2026-12-19):** the plan is approved. PERF-008 is implemented. PERF-010 has two increments: the second removes the 2D fallback and adds a loading screen, per the product owner. Both tasks carry a **Result** section with measurements. PERF-011 is superseded (no 2D mode remains). The site fonts changed outside PERF-031 (see its note). PERF-028 has a first increment (2026-12-20): texture painting in a Web Worker, with no measurable gain on the GPU (corrected 2026-12-23). PERF-026 is implemented (2026-12-23). Nothing else is implemented yet.
 
 Conventions:
 - Paths are relative to the repository root.
@@ -1620,6 +1620,43 @@ create index if not exists interview_sessions_resume_id_idx on public.interview_
 
 **Rollback:** Revert the rates.
 
+**Result (implemented 2026-12-23, not yet released):**
+
+What changed:
+- **Clouds** (`sky/Sky.tsx`): 12 frames a second instead of 30. After 20 s without input (pointer, key, wheel, touch), or while the page is hidden, they rest: no frames at all. The next input starts them again. The countdown restarts when the scene first shows and on each return to the street (`lib/frontend/activity.ts`, one timer for the whole countdown).
+- **Characters** (`room/Recruiter3D.tsx`, `room/recruiterRig.ts`):
+  - 30 frames a second while she is speaking or in a quick movement: a blink, a nod, a glance, turning toward something hovered, or easing for 1 s after a change of state (`RecruiterRig.lively()`).
+  - 15 in between, when only the slow idle clip moves.
+  - **Reduced motion: none in between**, since nothing moves then. She checks every 100 ms, without drawing, whether she has started speaking.
+  - This departs from the plan's flat "15 when not speaking": a 0.14 s blink would get two frames at 15 fps, and a head turn would step.
+- **Parallax** (`sky/MouseParallax.tsx`): stops easing within about 1 mm of its goal instead of 0.1 mm, which saves about 0.8 s of display-rate frames after each mouse move. R3F already merges every `invalidate()` into one frame per display refresh, so no other coalescing was needed.
+- **Reduced motion** (`lib/frontend/motion.ts`): one cached `MediaQueryList`. `HoverLabel` was building a new one every frame, and `SwingDoor` every frame of a swing. `sky/look.ts`'s own copy is gone.
+- Pausing on `visibilitychange`: the clouds stop while the page is hidden. The browser already stops drawing in a hidden tab, so the characters' timers ask for nothing that is drawn.
+
+MEASURED, desktop, Intel GPU, cold, 3 runs each, same machine state ([evidence](benchmarks/2026-12-23/README.md)):
+
+| Quiet window | Before: fps, main thread | After: fps, main thread |
+|---|---|---|
+| Street, clouds drifting (15–23 s) | 30.4, 538 ms/s [485–564] | **12.0, 170 ms/s** [168–176] |
+| Street, over 20 s without input (45–53 s) | 30.4, 354 ms/s | **0, 26 ms/s** |
+| Same, one pointer move at 40 s | — | 12.1, 163 ms/s (clouds drifting again) |
+| Desk, receptionist silent (25–33 s) | 20.2, 186 ms/s | **15.8, 154 ms/s** |
+| Desk, reduced motion | 20.1, 190 ms/s | **0, 37 ms/s** |
+
+- Before, the street never stopped drawing, and reduced motion changed nothing at the desk.
+- The desk saving is small (−17% main thread): she still moves often, and each frame costs about the same.
+- **Not yet measured:** the interview room while the recruiter speaks (no room scenario exists yet; she asks for 30 fps then, as before) and mobile emulation.
+
+Acceptance criteria:
+- [x] Street idle fps ≤ 12 (0 after 20 s).
+- [x] Desk silent ≤ 16.
+- [x] Speaking 30. Unchanged code path; a unit test covers it, no harness run.
+- [x] Reduced motion: 0 while silent.
+- [x] Idle main-thread ms/s reduced ≥ 50% on `sc-1`: −68% drifting, −93% at rest.
+- [ ] No visible judder: **needs a human look** at the clouds on the street, and at the receptionist's idle sway, blinks and glances at the desk.
+
+Tests: `lib/frontend/activity.test.ts` (countdown, input, hidden page, stop) and `room/recruiterRig.test.ts` (when she is lively, with and without reduced motion). 980/980 pass.
+
 ---
 
 ### PERF-027 — Draw only what the camera can see; static shadows; one skeleton per character
@@ -1764,29 +1801,23 @@ Verification:
 - **Desk screenshot:** the receptionist matches the PERF-010 screenshot.
 - **Tests:** 969/969 pass. The worker paths are tested with a stand-in worker.
 
-MEASURED, cold landing, desktop, worker vs the page painting (`Worker` hidden), alternated, 4 runs each ([evidence](benchmarks/2026-12-20/README.md)):
+MEASURED on the Intel GPU (rerun 2026-12-23), cold landing, desktop, worker vs the page painting (`Worker` hidden), alternated, 4 runs each ([evidence](benchmarks/2026-12-23/README.md)):
 
 | | Loading screen opens (median) | Longest task before it | Main-thread busy before it |
 |---|---|---|---|
-| Page paints (as before) | 9.24 s [9.16–9.34] | 3.49 s | 7.86 s |
-| Worker paints | 9.86 s [9.24–10.97] | **2.39 s** | **6.87 s** |
+| Page paints (as before) | 9.48 s [8.65–10.63] | 2.05 s | 5.26 s |
+| Worker paints | 9.75 s [7.63–11.52] | 2.17 s | 4.92 s |
 
-- **The main thread does ≈1 s less work, and the longest task is ≈1.1 s shorter.**
-- **The scene does not appear sooner.** This machine was paging (0.6–1.1 GB free), so ±1 s is within the noise. A per-task profile shows why the saving doesn't reach the screen:
-  - With the worker, the main thread was done with the receptionist ≈1.8 s earlier and reached the first frame ≈0.5 s earlier.
-  - The first frame itself then took 1.7–2.4 s. Of that, 1.0–1.5 s was in the shadow pass, waiting in `getProgramParameter(ACTIVE_UNIFORMS)` (WebGLUniforms).
-  - `shadows.ts` already warms every caster variant, including skinned and morphing ones. So the wait is probably a synchronous GPU-process round trip queued behind other GPU work, not a missing program. Not established.
-- While the loading screen is up the user can't interact, and its typing runs on the compositor. So the shorter long tasks are not yet a visible gain.
+- **No measurable difference on the real GPU.** At four runs a side, on a paging machine (0.8 GB free), every column is within the noise. The worker does not make the landing appear sooner or the page more responsive here.
+- **Correction.** The first A/B (2026-12-20) ran on SwiftShader, software rendering, because its scenario files left out `"gpu": true`. There the worker showed ≈1 s less main-thread work and a ≈1.1 s shorter longest task. That doesn't reproduce on the GPU. The first-frame wait in the shadow pass found in those profiles (1.0–1.5 s in `getProgramParameter`) was SwiftShader compiling on the CPU, not a GPU stall.
+- **Kept anyway, for now:** the pixels are identical, it costs ≈7 KB, and on a phone, where the CPU is slower than the GPU, it may matter more. That is a hypothesis: not measured. Reverting it is one commit if it is not worth its code.
 
-Other costs found on the way (same profiles, not addressed):
-- `webglAvailable()` (`lib/frontend/webgl.ts`) creates a throwaway WebGL context: 0.4–1.0 s.
-  - It is probably the GPU process's first-context start-up, which the real canvas would then pay instead.
-- The afro: 0.33 s in a quiet profile, 1–1.9 s under paging.
-- Rounded box geometry for the finishes: ≈0.43 s.
+Other costs found on the way (SwiftShader profiles, not addressed):
+- The afro: 0.33 s in a quiet profile, 1–1.9 s under paging. Script, so it holds on the GPU too.
+- Rounded box geometry for the finishes: ≈0.43 s. Script, so it holds too.
+- `webglAvailable()` (`lib/frontend/webgl.ts`) creates a throwaway WebGL context: 0.4–1.0 s on SwiftShader. Not measured on the GPU.
 
-Next, if this task continues: measure on a machine that isn't paging (close Docker Desktop and other browsers). Then:
-1. Decide on step 1 (defer the characters on the street). It takes their GLB, dressing, compile and texture upload off the path to the first frame. It risks putting their first draw, and so the texture upload, on the first click (INP 1.2–3.5 s when tried in PERF-010).
-2. Trace the first-frame shadow wait with a GPU trace.
+Next, if this task continues: profile the cold landing on the GPU to find what the first frame waits for there. Then decide on step 1 (defer the characters on the street). It takes their GLB, dressing, compile and texture upload off the path to the first frame. It risks putting their first draw, and so the texture upload, on the first click (INP 1.2–3.5 s when tried in PERF-010).
 
 ---
 

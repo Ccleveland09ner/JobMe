@@ -1,0 +1,1 @@
+{"label":"perf-026 street, no input for over 20 s after the scene shows, cold, desktop","url":"http://localhost:3999/","runs":3,"profile":"desktop","cache":"cold","settleMs":45000,"idleMs":8000,"gpu":true}

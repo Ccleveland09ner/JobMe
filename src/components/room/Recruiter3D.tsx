@@ -20,8 +20,15 @@ import type { Look, Speaker } from "./types";
 
 export const RECRUITER_MODEL = "/models/recruiter.glb";
 
-/** Frame rate a character requests while animating (the camera still runs at full rate). */
+/**
+ * Frame rates a character requests while animating (the camera still runs at full rate): while
+ * she talks or makes a quick movement (RecruiterRig.lively), and in between, when only her slow
+ * idle clip moves. With reduced motion nothing moves in between, so she asks for no frames and
+ * only checks every STILL_CHECK_MS whether she has started.
+ */
 const MODEL_FPS = 30;
+const IDLE_FPS = 15;
+const STILL_CHECK_MS = 100;
 
 export type RecruiterModelProps = Omit<ThreeElements["group"], "ref"> & {
   /** Read every frame; mutate `.current` to change state without re-rendering. */
@@ -49,11 +56,11 @@ export function RecruiterModel({ speaker, animate = true, look, onReady, ...grou
   // Hidden until her shaders are compiled, so drawing her never waits on the driver.
   const prepared = useRef(false);
   const reported = useRef(false);
-  const latest = useRef({ look, onReady });
+  const latest = useRef({ look, onReady, animate });
   useEffect(() => {
-    latest.current = { look, onReady };
+    latest.current = { look, onReady, animate };
   });
-  // The next requested frame, at most MODEL_FPS a second (TalkingHead's modelFPS).
+  // The next requested frame, at most MODEL_FPS a second (TalkingHead's modelFPS); or, with reduced motion, the next check.
   const nextFrame = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
     () => () => {
@@ -69,6 +76,10 @@ export function RecruiterModel({ speaker, animate = true, look, onReady, ...grou
   // building's: nothing else may ask for one while its shaders compile, and the first frame waits for her.
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => invalidate(), [invalidate]);
+  // Starting again needs a frame to schedule the next.
+  useEffect(() => {
+    if (animate) invalidate();
+  }, [animate, invalidate]);
 
   useFrame(({ gl, camera, invalidate, scene: root }, delta) => {
     if (!rig.current) {
@@ -79,12 +90,21 @@ export function RecruiterModel({ speaker, animate = true, look, onReady, ...grou
         invalidate();
       });
     }
-    rig.current.update(camera as THREE.PerspectiveCamera, null, delta, speaker.current);
+    const r = rig.current;
+    r.update(camera as THREE.PerspectiveCamera, null, delta, speaker.current);
     if (animate && nextFrame.current === null) {
-      nextFrame.current = setTimeout(() => {
+      // Between movements with reduced motion, as the rig was built for.
+      const still = r.reduced;
+      const next = () => {
         nextFrame.current = null;
+        if (!latest.current.animate) return;
+        if (still && !r.lively(speaker.current)) {
+          nextFrame.current = setTimeout(next, STILL_CHECK_MS);
+          return;
+        }
         invalidate();
-      }, 1000 / MODEL_FPS);
+      };
+      nextFrame.current = setTimeout(next, 1000 / (r.lively(speaker.current) ? MODEL_FPS : IDLE_FPS));
     }
     // Ready once she is shown (her shaders compiled), so nothing waits on her unseen.
     if (!reported.current && prepared.current) {

@@ -1,0 +1,256 @@
+{
+ "summary": {
+  "label": "perf-028 A/B worker on, Intel GPU",
+  "url": "http://localhost:3999/",
+  "profile": "desktop",
+  "cache": "cold",
+  "chrome": "Chrome/159.0.8154.110",
+  "runs": 1,
+  "glMsAtSettle": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "programs": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "idleGlMsPerS": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "ttfb": {
+   "median": 53,
+   "min": 53,
+   "max": 53
+  },
+  "fcp": {
+   "median": 960,
+   "min": 960,
+   "max": 960
+  },
+  "lcp": {
+   "median": 792,
+   "min": 792,
+   "max": 792
+  },
+  "cls": {
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "domContentLoaded": {
+   "median": 130,
+   "min": 130,
+   "max": 130
+  },
+  "load": {
+   "median": 313,
+   "min": 313,
+   "max": 313
+  },
+  "longTasks": {
+   "median": 13,
+   "min": 13,
+   "max": 13
+  },
+  "longestTask": {
+   "median": 2371,
+   "min": 2371,
+   "max": 2371
+  },
+  "tbtApprox": {
+   "median": 4196,
+   "min": 4196,
+   "max": 4196
+  },
+  "firstDrawMs": {
+   "median": 1706,
+   "min": 1706,
+   "max": 1706
+  },
+  "requests": {
+   "median": 44,
+   "min": 44,
+   "max": 44
+  },
+  "transferKB": {
+   "median": 1532,
+   "min": 1532,
+   "max": 1532
+  },
+  "idleRenderedFps": {
+   "median": 30,
+   "min": 30,
+   "max": 30
+  },
+  "idleDrawsPerFrame": {
+   "median": 1062,
+   "min": 1062,
+   "max": 1062
+  },
+  "idleTrisPerFrame": {
+   "median": 636269,
+   "min": 636269,
+   "max": 636269
+  },
+  "idleMainThreadMsPerS": {
+   "median": 461,
+   "min": 461,
+   "max": 461
+  },
+  "idleScriptMsPerS": {
+   "median": 382,
+   "min": 382,
+   "max": 382
+  },
+  "jsHeapMB": {
+   "median": 43.3,
+   "min": 43.3,
+   "max": 43.3
+  },
+  "domNodes": {
+   "median": 268,
+   "min": 268,
+   "max": 268
+  }
+ },
+ "results": [
+  {
+   "run": 0,
+   "shotLog": [],
+   "finalUrl": "http://localhost:3999/",
+   "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A721) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "glContexts": 3,
+   "ttfb": 53,
+   "fcp": 960,
+   "lcp": 792,
+   "lcpEl": "SPAN \"\"",
+   "cls": 0,
+   "domContentLoaded": 130,
+   "load": 313,
+   "longTasks": 13,
+   "longestTask": 2371,
+   "tbtApprox": 4196,
+   "firstDrawMs": 1706,
+   "drawsAtSettle": 395460,
+   "trisAtSettle": 236812230,
+   "requests": 44,
+   "transferKB": 1532,
+   "byType": {
+    "Document": {
+     "n": 1,
+     "bytes": 7889
+    },
+    "Font": {
+     "n": 9,
+     "bytes": 203425
+    },
+    "Stylesheet": {
+     "n": 2,
+     "bytes": 17049
+    },
+    "Script": {
+     "n": 17,
+     "bytes": 585582
+    },
+    "Other": {
+     "n": 1,
+     "bytes": 26262
+    },
+    "Fetch": {
+     "n": 13,
+     "bytes": 728439
+    },
+    "Image": {
+     "n": 1,
+     "bytes": 0
+    }
+   },
+   "idleRenderedFps": 30,
+   "idleDrawsPerFrame": 1062,
+   "idleTrisPerFrame": 636269,
+   "idleMainThreadMsPerS": 461,
+   "idleScriptMsPerS": 382,
+   "jsHeapMB": 43.3,
+   "domNodes": 268,
+   "longTaskList": [
+    [
+     225,
+     72
+    ],
+    [
+     481,
+     144
+    ],
+    [
+     836,
+     95
+    ],
+    [
+     1721,
+     228
+    ],
+    [
+     2362,
+     627
+    ],
+    [
+     2993,
+     169
+    ],
+    [
+     3163,
+     159
+    ],
+    [
+     3426,
+     541
+    ],
+    [
+     3995,
+     418
+    ],
+    [
+     5188,
+     2371
+    ],
+    [
+     20114,
+     54
+    ],
+    [
+     20181,
+     61
+    ],
+    [
+     20497,
+     68
+    ]
+   ],
+   "leaving": 7628,
+   "glMsAtSettle": 0,
+   "programs": 0,
+   "texUploads": 0,
+   "slowGl": [],
+   "glTop": [],
+   "idleGlMsPerS": 0,
+   "idleTexUploadsPerS": 0,
+   "idlePrograms": 0,
+   "big": [
+    "Font 50KB /_next/static/media/a24d9e981578d580.p.2dim39isyjvqg.woff2",
+    "Script 64KB /_next/static/chunks/34wvn5zw0a69w.js",
+    "Script 66KB /_next/static/chunks/1y41sonua2lad.js",
+    "Script 55KB /_next/static/chunks/0xvz7v28uy7ol.js",
+    "Script 273KB /_next/static/chunks/3b_5rcgpp0etl.js",
+    "Fetch 700KB /models/recruiter.glb"
+   ],
+   "renderBlocking": [
+    "/_next/static/chunks/3otb18ql9qt47.css",
+    "/_next/static/chunks/17xkh8s_mre92.css"
+   ]
+  }
+ ]
+}

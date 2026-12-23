@@ -1,0 +1,1 @@
+{"label":"perf-026 /dashboard (desk), signed in (stand-in), reduced motion, cold, desktop","url":"http://localhost:3999/dashboard","runs":3,"profile":"desktop","cache":"cold","settleMs":25000,"idleMs":8000,"gpu":true,"cookie":"MINT","reducedMotion":true}

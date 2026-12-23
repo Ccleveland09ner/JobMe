@@ -1,0 +1,1 @@
+{"label":"perf-028 A/B no Worker (page paints), Intel GPU","url":"http://localhost:3999/","runs":1,"profile":"desktop","cache":"cold","settleMs":22000,"idleMs":500,"gpu":true,"preScript":"window.Worker=undefined;"}

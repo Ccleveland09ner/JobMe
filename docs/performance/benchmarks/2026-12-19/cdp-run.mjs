@@ -2,7 +2,8 @@
 // node cdp-run.mjs <scenario.json>  -> prints JSON results per run.
 // scenario: { url, runs, profile: "desktop"|"mobile", cache: "cold"|"warm", cookie?, idleMs, settleMs, label,
 //             instr?: "full", cpuProfile?, bfcache?, blockUrls?: string[], shots?: number[], shotDir?, shotPrefix?,
-//             saveProfile?: path prefix for the raw .cpuprofile, preScript?: JS run before the page's own (e.g. "window.Worker=undefined;") }
+//             saveProfile?: path prefix for the raw .cpuprofile, preScript?: JS run before the page's own (e.g. "window.Worker=undefined;"),
+//             reducedMotion?: true emulates prefers-reduced-motion: reduce }
 // Per run, `leaving` is when the loading screen started to open (ms after navigation; 0 if it never did).
 // cookie: "MINT" mints a fake signed-in session with mint.mjs (stand-in Supabase only; never a real project).
 // CHROME: set the CHROME env var if Chrome is not at the Windows default path.
@@ -100,6 +101,7 @@ for (let run = 0; run < (sc.runs ?? 5); run++) {
   await s("Page.addScriptToEvaluateOnNewDocument", { source: (sc.preScript ?? "") + (sc.instr === "full" ? "window.__INSTR_FULL=1;" : "") + (sc.dumpDepth ? "window.__DUMP_DEPTH=1;" : "") + INSTR });
   await s("Emulation.setDeviceMetricsOverride", { width: prof.w, height: prof.h, deviceScaleFactor: prof.dpr, mobile: prof.mobile });
   if (prof.cpu > 1) await s("Emulation.setCPUThrottlingRate", { rate: prof.cpu });
+  if (sc.reducedMotion) await s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   if (prof.net) await s("Network.emulateNetworkConditions", { offline: false, ...prof.net });
   if (sc.cookie) { const [name, ...v] = sc.cookie.split("="); await s("Network.setCookie", { name, value: v.join("="), domain: "localhost", path: "/" }); }
   if (sc.cache === "warm") { await s("Page.navigate", { url: sc.url }); await sleep(sc.settleMs ?? 15000); await s("Page.navigate", { url: "about:blank" }); await sleep(500); reqs.clear(); bytes = 0; }

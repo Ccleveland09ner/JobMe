@@ -14,11 +14,12 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { finishMaterial } from "@/components/three/finishes";
+import { prefersReducedMotion } from "@/lib/frontend/motion";
 
 import { useBuilding } from "../BuildingProvider";
 import { HoverLabel } from "../scene/HoverLabel";
 import { useCanTouch, usePointing } from "../scene/Interactive";
-import { reducedMotion, skyLook } from "../sky/look";
+import { skyLook } from "../sky/look";
 import { SOFT_DOT, useCanvasTexture } from "../sky/textures";
 import { LABELS } from "./copy";
 import { LANDING_ACTIONS, PATH, TILE } from "./layout";
@@ -91,7 +92,7 @@ export function StepInsideTile() {
   const glow = useRef<THREE.MeshBasicMaterial>(null);
 
   useFrame(({ clock }) => {
-    const still = reducedMotion();
+    const still = prefersReducedMotion();
     const level = still ? GLOW.still : beat(clock.elapsedTime);
     const night = skyLook.value.lamp;
     if (tile.current) {

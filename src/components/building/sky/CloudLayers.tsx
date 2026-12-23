@@ -11,8 +11,10 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
+import { prefersReducedMotion } from "@/lib/frontend/motion";
+
 import { POSES } from "../stations";
-import { reducedMotion, skyLook } from "./look";
+import { skyLook } from "./look";
 import { CLOUD_ATLAS, CLOUD_CELLS, seededRandom, useCanvasTexture } from "./textures";
 
 interface Layer {
@@ -123,7 +125,7 @@ export function CloudLayers() {
 
   useFrame(({ camera }, delta) => {
     // Only while frames come: a long pause between them doesn't jump the clouds.
-    if (!reducedMotion()) drift.current += Math.min(delta, 0.1);
+    if (!prefersReducedMotion()) drift.current += Math.min(delta, 0.1);
     const meshes = group.current?.children as CloudMesh[] | undefined;
     if (!meshes) return;
     for (let i = 0; i < CLOUDS.length; i++) {

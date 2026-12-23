@@ -55,11 +55,3 @@ export function blendSky(weights: readonly number[], outdoors: number) {
     skyLook.value[k] = LIGHT_NUMBERS.has(k) ? 1 + (v - 1) * outdoors : v;
   }
 }
-
-let motionQuery: MediaQueryList | null = null;
-
-/** prefersReducedMotion(), without a new MediaQueryList every frame. Browser only. */
-export function reducedMotion(): boolean {
-  motionQuery ??= window.matchMedia("(prefers-reduced-motion: reduce)");
-  return motionQuery.matches;
-}

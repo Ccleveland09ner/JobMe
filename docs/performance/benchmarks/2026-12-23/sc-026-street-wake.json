@@ -1,0 +1,1 @@
+{"label":"perf-026 street: clouds rest, then one pointer move at 40 s; frames counted 45-53 s","url":"http://localhost:3999/","runs":1,"profile":"desktop","cache":"cold","settleMs":45000,"idleMs":8000,"gpu":true,"preScript":"setTimeout(function(){window.dispatchEvent(new PointerEvent(\"pointermove\",{clientX:600,clientY:300}))},40000);"}

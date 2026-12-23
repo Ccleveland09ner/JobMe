@@ -20,6 +20,7 @@ import * as THREE from "three";
 import { studioEnvironment } from "@/components/three/environment";
 import { finishMaterial } from "@/components/three/finishes";
 import { PALETTE } from "@/components/three/palette";
+import { prefersReducedMotion } from "@/lib/frontend/motion";
 
 import { useBuilding } from "../BuildingProvider";
 import { HoverLabel } from "../scene/HoverLabel";
@@ -27,7 +28,7 @@ import { useCanTouch, usePointing } from "../scene/Interactive";
 import { Box } from "../scene/parts";
 import { ScreenAnchor } from "../scene/ScreenAnchor";
 import { roundedSlab } from "../scene/shapes";
-import { reducedMotion, skyLook } from "../sky/look";
+import { skyLook } from "../sky/look";
 import { seededRandom, useCanvasTexture, type CanvasArt } from "../sky/textures";
 import { LABELS, POSTER_COPY, type Poster } from "./copy";
 import { FACE, LANDING_ACTIONS, PORTRAIT, POSTS } from "./layout";
@@ -208,7 +209,7 @@ export function SignPost({ poster, order }: { poster: Poster; order: number }) {
   const pulseAt = useRef<number | null>(null);
 
   useEffect(() => {
-    if (seenBefore() || reducedMotion()) return;
+    if (seenBefore() || prefersReducedMotion()) return;
     pulseAt.current = clock.elapsedTime + PULSE.delay + order * PULSE.stagger;
     // Seen once it has been shown, whichever post runs this last.
     const timer = window.setTimeout(markSeen, (PULSE.delay + PULSE.stagger + PULSE.length) * 1000);

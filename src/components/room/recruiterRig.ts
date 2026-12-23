@@ -61,6 +61,8 @@ const GLANCES = [new THREE.Vector3(0.9, -0.9, 0), new THREE.Vector3(-1.1, -0.4, 
 const TALK_LEAN = 0.07;
 const TALK_LEAN_RATE = 3;
 const TALK_SWAY = { x: 0.2, y: 0.14 } as const;
+/** After a change of state (and a glance), how long the face, head and lean take to ease to rest, in seconds. */
+const SETTLE_SECONDS = 1;
 
 /** Reused every frame, so aiming the head allocates nothing. */
 const scratch = {
@@ -95,6 +97,7 @@ export class RecruiterRig {
   /** Where the gaze sits relative to the camera, eased (thinking glance). */
   private readonly gazeOffset = new THREE.Vector3();
   private lastState: RecruiterState | null = null;
+  private lastLookAt: Speaker["lookAt"] = null;
   /** The head's turn as last applied, eased toward each frame's target. */
   private headLocal: THREE.Quaternion | null = null;
   private readonly idleGlances: boolean;
@@ -109,11 +112,14 @@ export class RecruiterRig {
   private lean = 0;
   private talkStart = 0;
   private readonly talkOffset = new THREE.Vector3();
+  /** Until when (performance.now() seconds) a blink, nod, glance or change of state is still moving her. */
+  private busyUntil = 0;
 
   constructor(
     private readonly scene: THREE.Object3D,
     clips: THREE.AnimationClip[],
-    private readonly reduced: boolean,
+    /** Reduced motion: the idle clip held, no blinks, glances or nods. */
+    readonly reduced: boolean,
     look: Look = {},
     environment: THREE.Texture | null = null,
   ) {
@@ -220,6 +226,9 @@ export class RecruiterRig {
     const approach = (m: Morph, target: number, rate: number) =>
       (v[m] += (target - v[m]) * (1 - Math.exp(-delta * rate)));
 
+    // A new state or point to look at: her face and head ease to it.
+    if (state !== this.lastState || (lookAt ?? null) !== this.lastLookAt) this.busyUntil = Math.max(this.busyUntil, now + SETTLE_SECONDS);
+    this.lastLookAt = lookAt ?? null;
     if (state === "listening" && this.lastState !== "listening" && !this.reduced) this.nodStart = now;
     const talking = this.talkMotion && state === "speaking";
     // A welcoming nod as she starts to speak.
@@ -265,6 +274,7 @@ export class RecruiterRig {
       if (now >= this.nextBlink) {
         this.blinkStart = now;
         this.nextBlink = now + 3 + Math.random() * 3;
+        this.busyUntil = Math.max(this.busyUntil, now + BLINK_SECONDS);
       }
       const t = now - this.blinkStart;
       if (this.blinkStart >= 0 && t < BLINK_SECONDS) blink = Math.sin((Math.PI * t) / BLINK_SECONDS);
@@ -328,6 +338,7 @@ export class RecruiterRig {
       if (now >= this.nextGlance) {
         this.glance = GLANCES[Math.floor(Math.random() * GLANCES.length)];
         this.glanceUntil = now + GLANCE_SECONDS;
+        this.busyUntil = Math.max(this.busyUntil, this.glanceUntil + SETTLE_SECONDS);
         this.nextGlance = now + GLANCE_SECONDS + GLANCE_GAP[0] + Math.random() * (GLANCE_GAP[1] - GLANCE_GAP[0]);
       }
     }
@@ -350,6 +361,23 @@ export class RecruiterRig {
     if (!this.headLocal || this.reduced) this.headLocal = local.clone();
     else this.headLocal.slerp(local, 1 - Math.exp(-delta * HEAD_TURN_RATE));
     head.quaternion.copy(this.headLocal);
+  }
+
+  /**
+   * Whether she needs frames at the full rate: speaking, or in a quick movement
+   * (a blink, a nod, a glance, turning to something new, easing after a change
+   * of state). Otherwise only the slow idle clip moves her, and with reduced
+   * motion nothing does. A new state or look-at point counts before the frame
+   * that would notice it, so that frame comes soon. Each movement starts on a
+   * frame, at whatever rate, and runs from there.
+   */
+  lively({ state, lookAt }: Speaker): boolean {
+    return (
+      state === "speaking" ||
+      state !== this.lastState ||
+      (lookAt ?? null) !== this.lastLookAt ||
+      performance.now() / 1000 < this.busyUntil
+    );
   }
 
   /** For a scene that outlives the character: its materials and its clip. */
