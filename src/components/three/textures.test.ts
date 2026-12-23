@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { detailPixels, type DetailTexture } from "./textures";
+import { detailBytes } from "./detailPixels";
+import { detailPixels, detailTexture, type DetailTexture } from "./textures";
 
 const NAMES = [
   "plaster",
@@ -35,5 +36,12 @@ describe("detail textures", () => {
 
   it("draws the same pixels every time", () => {
     expect(detailPixels("cork").values).toEqual(detailPixels("cork").values);
+  });
+
+  it("fills each texture with its painted pixels (here on the page: tests have no worker)", () => {
+    const texture = detailTexture("weave");
+    expect(texture.image.data).toEqual(detailBytes("weave"));
+    expect(texture.image.width).toBe(256);
+    expect(texture.repeat.x).toBeCloseTo(20);
   });
 });

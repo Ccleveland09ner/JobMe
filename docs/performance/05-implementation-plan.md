@@ -1,6 +1,6 @@
 # 05 — Implementation plan
 
-Part of the [JobMe performance audit](README.md). Every task below can be executed independently by an engineer or a coding assistant. **Status (2026-12-19):** the plan is approved. PERF-008 is implemented. PERF-010 has two increments: the second removes the 2D fallback and adds a loading screen, per the product owner. Both tasks carry a **Result** section with measurements. PERF-011 is superseded (no 2D mode remains). The site fonts changed outside PERF-031 (see its note). Nothing else is implemented yet.
+Part of the [JobMe performance audit](README.md). Every task below can be executed independently by an engineer or a coding assistant. **Status (2026-12-19):** the plan is approved. PERF-008 is implemented. PERF-010 has two increments: the second removes the 2D fallback and adds a loading screen, per the product owner. Both tasks carry a **Result** section with measurements. PERF-011 is superseded (no 2D mode remains). The site fonts changed outside PERF-031 (see its note). PERF-028 has a first increment (2026-12-20): texture painting in a Web Worker. Nothing else is implemented yet.
 
 Conventions:
 - Paths are relative to the repository root.
@@ -1737,6 +1737,56 @@ create index if not exists interview_sessions_resume_id_idx on public.interview_
 **Verification:** Harness; tests; screenshots.
 
 **Rollback:** Flags per step.
+
+**Result (first increment implemented 2026-12-20, not yet released):**
+
+What was built is alternative step 4 (a Web Worker), for the pixel work only. Steps 1–3 are **not** done: the characters still load with the building, nothing is baked, and the afro is still built on the main thread.
+
+- **Why a worker, not baking:** the twelve detail textures take ≈0.43 s to generate but ≈630 KB to download as lossless images. In a worker they cost no download, and the pixels can't drift from the code.
+- **What moved off the main thread:**
+  - the detail textures (`three/detailPixels.ts`);
+  - the receptionist's skin re-tone, outfit and print (`receptionist/character/clothPixels.ts`).
+  - The worker (`three/pixels.worker.ts`) is ≈7 KB gzipped, with no three.js.
+- **What stays on the main thread:** reading her model's textures back through a canvas, and making the three.js textures.
+- **Readiness:**
+  - Each texture is created at once at its final size and filled when its pixels arrive.
+  - Every preparation round (`ScenePreparer`'s `compileAll`) also waits for `pixelsPainted()`, so nothing is shown or uploaded before its pixels are in. The first frame still waits for the characters.
+- **Fallbacks (`three/pixelJobs.ts`):** the page paints a job itself, with the same code, if:
+  - there is no `Worker`;
+  - the worker fails to load or answers with an error;
+  - it is silent for 15 s.
+- **Turbopack:** it bundles `new Worker(new URL("./x.ts", import.meta.url))` only **without** `{ type: "module" }`. With that option it copied the raw `.ts` file as an asset.
+
+Verification:
+- **Pixels:** the output is byte-identical to before.
+  - The detail textures were fingerprinted before and after.
+  - The old canvas code was run against the new functions on random and gradient images (256–1024 px), and for the print.
+- **Desk screenshot:** the receptionist matches the PERF-010 screenshot.
+- **Tests:** 969/969 pass. The worker paths are tested with a stand-in worker.
+
+MEASURED, cold landing, desktop, worker vs the page painting (`Worker` hidden), alternated, 4 runs each ([evidence](benchmarks/2026-12-20/README.md)):
+
+| | Loading screen opens (median) | Longest task before it | Main-thread busy before it |
+|---|---|---|---|
+| Page paints (as before) | 9.24 s [9.16–9.34] | 3.49 s | 7.86 s |
+| Worker paints | 9.86 s [9.24–10.97] | **2.39 s** | **6.87 s** |
+
+- **The main thread does ≈1 s less work, and the longest task is ≈1.1 s shorter.**
+- **The scene does not appear sooner.** This machine was paging (0.6–1.1 GB free), so ±1 s is within the noise. A per-task profile shows why the saving doesn't reach the screen:
+  - With the worker, the main thread was done with the receptionist ≈1.8 s earlier and reached the first frame ≈0.5 s earlier.
+  - The first frame itself then took 1.7–2.4 s. Of that, 1.0–1.5 s was in the shadow pass, waiting in `getProgramParameter(ACTIVE_UNIFORMS)` (WebGLUniforms).
+  - `shadows.ts` already warms every caster variant, including skinned and morphing ones. So the wait is probably a synchronous GPU-process round trip queued behind other GPU work, not a missing program. Not established.
+- While the loading screen is up the user can't interact, and its typing runs on the compositor. So the shorter long tasks are not yet a visible gain.
+
+Other costs found on the way (same profiles, not addressed):
+- `webglAvailable()` (`lib/frontend/webgl.ts`) creates a throwaway WebGL context: 0.4–1.0 s.
+  - It is probably the GPU process's first-context start-up, which the real canvas would then pay instead.
+- The afro: 0.33 s in a quiet profile, 1–1.9 s under paging.
+- Rounded box geometry for the finishes: ≈0.43 s.
+
+Next, if this task continues: measure on a machine that isn't paging (close Docker Desktop and other browsers). Then:
+1. Decide on step 1 (defer the characters on the street). It takes their GLB, dressing, compile and texture upload off the path to the first frame. It risks putting their first draw, and so the texture upload, on the first click (INP 1.2–3.5 s when tried in PERF-010).
+2. Trace the first-frame shadow wait with a GPU trace.
 
 ---
 

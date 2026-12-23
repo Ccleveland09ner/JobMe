@@ -1,7 +1,9 @@
 // Headless-Chrome lab runner over CDP (Node 24 built-in WebSocket).
 // node cdp-run.mjs <scenario.json>  -> prints JSON results per run.
 // scenario: { url, runs, profile: "desktop"|"mobile", cache: "cold"|"warm", cookie?, idleMs, settleMs, label,
-//             instr?: "full", cpuProfile?, bfcache?, blockUrls?: string[], shots?: number[], shotDir?, shotPrefix? }
+//             instr?: "full", cpuProfile?, bfcache?, blockUrls?: string[], shots?: number[], shotDir?, shotPrefix?,
+//             saveProfile?: path prefix for the raw .cpuprofile, preScript?: JS run before the page's own (e.g. "window.Worker=undefined;") }
+// Per run, `leaving` is when the loading screen started to open (ms after navigation; 0 if it never did).
 // cookie: "MINT" mints a fake signed-in session with mint.mjs (stand-in Supabase only; never a real project).
 // CHROME: set the CHROME env var if Chrome is not at the Windows default path.
 import { spawn, execFileSync } from "node:child_process";
@@ -24,7 +26,7 @@ const INSTR = `
     new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) W.__perf.cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
     new PerformanceObserver(l => { for (const e of l.getEntries()) W.__perf.longtasks.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true });
   } catch (e) {}
-  W.__perf.glMs = 0; W.__perf.slowGl = []; W.__perf.glByFn = {}; W.__perf.programs = 0; W.__perf.texUploads = 0;
+  W.__perf.leaving = 0; new MutationObserver(() => { if (!W.__perf.leaving && document.querySelector(".loading-screen[data-leaving]")) W.__perf.leaving = Math.round(performance.now()); }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-leaving"] }); W.__perf.glMs = 0; W.__perf.slowGl = []; W.__perf.glByFn = {}; W.__perf.programs = 0; W.__perf.texUploads = 0;
   const timeAll = (proto) => {
     if (!proto) return;
     for (const fn of Object.getOwnPropertyNames(proto)) {
@@ -95,7 +97,7 @@ for (let run = 0; run < (sc.runs ?? 5); run++) {
   });
   await s("Page.enable"); await s("Network.enable"); await s("Performance.enable"); await s("Runtime.enable");
   if (sc.blockUrls) await s("Network.setBlockedURLs", { urls: sc.blockUrls });
-  await s("Page.addScriptToEvaluateOnNewDocument", { source: (sc.instr === "full" ? "window.__INSTR_FULL=1;" : "") + (sc.dumpDepth ? "window.__DUMP_DEPTH=1;" : "") + INSTR });
+  await s("Page.addScriptToEvaluateOnNewDocument", { source: (sc.preScript ?? "") + (sc.instr === "full" ? "window.__INSTR_FULL=1;" : "") + (sc.dumpDepth ? "window.__DUMP_DEPTH=1;" : "") + INSTR });
   await s("Emulation.setDeviceMetricsOverride", { width: prof.w, height: prof.h, deviceScaleFactor: prof.dpr, mobile: prof.mobile });
   if (prof.cpu > 1) await s("Emulation.setCPUThrottlingRate", { rate: prof.cpu });
   if (prof.net) await s("Network.emulateNetworkConditions", { offline: false, ...prof.net });
@@ -107,7 +109,7 @@ for (let run = 0; run < (sc.runs ?? 5); run++) {
   if (sc.shots) { for (const t of sc.shots) { const wait = t - (Date.now() - navT0); if (wait > 0) await sleep(wait); const asked = Date.now() - navT0; const img = await s("Page.captureScreenshot", { format: "jpeg", quality: 60 }); const got = Date.now() - navT0; shotLog.push({ requestedMs: t, askedAtMs: asked, capturedAtMs: got }); fs.writeFileSync(`${sc.shotDir}/${sc.shotPrefix}-run${run}-${t}ms.jpg`, Buffer.from(img.data, "base64")); } await sleep(Math.max(0, (sc.settleMs ?? 15000) - (Date.now() - navT0))); } else
   await sleep(sc.settleMs ?? 15000);
   let cpuProf = null;
-  if (sc.cpuProfile) { cpuProf = (await s("Profiler.stop")).profile; }
+  if (sc.cpuProfile) { cpuProf = (await s("Profiler.stop")).profile; if (sc.saveProfile) fs.writeFileSync(sc.saveProfile + "-" + run + ".cpuprofile", JSON.stringify(cpuProf)); }
   const m1 = Object.fromEntries((await s("Performance.getMetrics")).metrics.map((m) => [m.name, m.value]));
   const pre = JSON.parse((await s("Runtime.evaluate", { expression: "JSON.stringify({p: window.__perf, nav: performance.getEntriesByType('navigation')[0]?.toJSON(), res: performance.getEntriesByType('resource').map(r=>({n:r.name.replace(location.origin,''), s:Math.round(r.startTime), e:Math.round(r.responseEnd), t:r.transferSize, i:r.initiatorType, rb:r.renderBlockingStatus})), url: location.href, webgl: (()=>{const g=document.createElement('canvas').getContext('webgl2'); if(!g) return false; const e=g.getExtension('WEBGL_debug_renderer_info'); return e? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : true})()})", returnByValue: true })).result.value);
   // Idle window: count rendered frames and main-thread time while nobody touches the page.
@@ -136,7 +138,7 @@ for (let run = 0; run < (sc.runs ?? 5); run++) {
     idleRenderedFps: +(idleFrames / idleS).toFixed(1), idleDrawsPerFrame: idleFrames ? Math.round((post.draws - d0) / idleFrames) : 0, idleTrisPerFrame: idleFrames ? Math.round((post.tris - tr0) / idleFrames) : 0,
     idleMainThreadMsPerS: Math.round(((m2.TaskDuration - m1.TaskDuration) * 1000) / idleS), idleScriptMsPerS: Math.round(((m2.ScriptDuration - m1.ScriptDuration) * 1000) / idleS),
     jsHeapMB: +(m2.JSHeapUsedSize / 1048576).toFixed(1), domNodes: m2.Nodes,
-    longTaskList: lt, glMsAtSettle: Math.round(pre.p.glMs), programs: pre.p.programs, texUploads: pre.p.texUploads, slowGl: pre.p.slowGl, depthProgs: pre.p.depthProgs, probe: pre.p.probe, glTop: Object.entries(pre.p.glByFn).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+"="+Math.round(v)), idleGlMsPerS: Math.round((post.glMs - pre.p.glMs)/idleS), idleTexUploadsPerS: +((post.texUploads - pre.p.texUploads)/idleS).toFixed(1), idlePrograms: post.programs - pre.p.programs, cpuTop: cpuProf ? topSelf(cpuProf) : undefined,
+    longTaskList: lt, leaving: pre.p.leaving, glMsAtSettle: Math.round(pre.p.glMs), programs: pre.p.programs, texUploads: pre.p.texUploads, slowGl: pre.p.slowGl, depthProgs: pre.p.depthProgs, probe: pre.p.probe, glTop: Object.entries(pre.p.glByFn).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+"="+Math.round(v)), idleGlMsPerS: Math.round((post.glMs - pre.p.glMs)/idleS), idleTexUploadsPerS: +((post.texUploads - pre.p.texUploads)/idleS).toFixed(1), idlePrograms: post.programs - pre.p.programs, cpuTop: cpuProf ? topSelf(cpuProf) : undefined,
     big, renderBlocking: pre.res.filter((r) => r.rb === "blocking").map((r) => r.n.slice(0, 60)),
   });
   if (sc.bfcache) {

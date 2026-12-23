@@ -14,12 +14,17 @@ import type * as THREE from "three";
 import { type ReactNode, use, useLayoutEffect, useState } from "react";
 
 import { prepareStudioEnvironment } from "./environment";
+import { pixelsPainted } from "./pixelJobs";
 import { registerPreparation, requestPreparation, ScenePreparation } from "./prepare";
 import { compileShadowsAsync } from "./shadows";
 
-/** The colour pass and the shadow pass's depth programs, together. */
+/**
+ * The colour pass and the shadow pass's depth programs, together; and the
+ * textures still being painted off the main thread (pixelJobs.ts), so nothing
+ * is shown, or uploaded, before its pixels are in.
+ */
 const compileAll = (gl: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene) =>
-  Promise.all([gl.compileAsync(root, camera, scene), compileShadowsAsync(gl, root, camera, scene)]);
+  Promise.all([gl.compileAsync(root, camera, scene), compileShadowsAsync(gl, root, camera, scene), pixelsPainted()]);
 
 export function ScenePreparer({ onFirstDraw }: { onFirstDraw?: () => void }) {
   const scene = useThree((s) => s.scene);
